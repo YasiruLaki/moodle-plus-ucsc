@@ -132,3 +132,23 @@ body.pagelayout-login {
 .profile_tree {
   column-count: 2;
 }
+
+/* Moodle scopes Bootstrap's stretched links to each activity row */
+.activity-item {
+  position: relative;
+}
+
+.activityiconcontainer {
+  display: inline-flex;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.activityiconcontainer img {
+  width: 24px;
+  height: 24px;
+}
+
+.activity-item .media-body {
+  display: inline-block;
+}

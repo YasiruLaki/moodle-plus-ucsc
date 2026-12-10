@@ -42,9 +42,10 @@ export async function renderPage(state: PreviewState): Promise<string> {
   const demo = { dashboard: 'dashboard-demo', course: 'chips-demo', assign: 'chips-demo' }[
     state.page as string
   ];
+  const extra = state.page === 'course' ? ['files-demo'] : [];
   const scripts = state.original
     ? []
-    : ['shell-demo', ...(demo ? [demo] : [])].map(
+    : ['shell-demo', ...(demo ? [demo] : []), ...extra].map(
         (name) => `<script type="module" src="/preview/${name}.ts"></script>`,
       );
   const script = scripts.join('');

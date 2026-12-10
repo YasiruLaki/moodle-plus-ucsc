@@ -50,10 +50,10 @@ describe('course stats', () => {
   it('counts sections and activity types on the course page', () => {
     expect(courseStats(loadFixture('course'))).toEqual({
       sections: 1,
-      activities: 4,
+      activities: 5,
       assignments: 1,
       quizzes: 1,
-      resources: 1,
+      resources: 2,
     });
   });
 
