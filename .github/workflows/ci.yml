@@ -40,7 +40,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # Refresh apt first; if a system package is unavailable on the runner image, the
+      # headless shell usually still runs with what the image already has.
+      - name: Install Chromium for screenshots
+        run: |
+          sudo apt-get update
+          npx playwright install --with-deps --only-shell chromium || npx playwright install --only-shell chromium
       - run: npm run preview:shots
       - uses: actions/upload-artifact@v4
         with:
