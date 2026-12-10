@@ -50,8 +50,7 @@ html.vle-on a {
 }
 
 html.vle-on .text-muted,
-html.vle-on .dimmed_text,
-html.vle-on small {
+html.vle-on .dimmed_text {
   color: var(--vle-muted) !important;
 }
 

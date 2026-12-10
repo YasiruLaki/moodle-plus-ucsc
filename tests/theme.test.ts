@@ -67,3 +67,18 @@ describe('theme CSS', () => {
     }
   });
 });
+
+describe('base.css', () => {
+  it('does not force a colour on bare elements that carry Bootstrap colour utilities', () => {
+    // e.g. <small class="text-danger">Overdue</small> must stay red.
+    const css = read('styles/base.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+      if (!/color:[^;]*!important/.test(body!)) continue;
+      for (const selector of selectors!.split(',')) {
+        expect(selector.trim(), 'element selector with !important colour').not.toMatch(
+          /^html\.vle-on (small|span|strong|em|p|div)$/,
+        );
+      }
+    }
+  });
+});
