@@ -1,0 +1,59 @@
+/* Messages: two-pane app with soft panels, clear unread counts and roomy bubbles. */
+html.vle-on body#page-message-index .message-app {
+  overflow: hidden;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on .message-app .bg-white,
+html.vle-on .message-app .bg-light {
+  background-color: var(--vle-surface) !important;
+}
+
+html.vle-on .message-app .panel-header-container,
+html.vle-on .message-app .footer-container {
+  border-color: var(--vle-line) !important;
+  background: var(--vle-surface-2) !important;
+}
+
+html.vle-on .message-app .list-group-item {
+  border: 0;
+  border-radius: var(--vle-radius-sm);
+}
+
+html.vle-on .message-app .list-group-item:hover,
+html.vle-on .message-app .list-group-item.active {
+  background: var(--vle-accent-soft);
+  color: var(--vle-fg);
+}
+
+html.vle-on .message-app .section .card-header {
+  border: 0;
+  background: transparent;
+}
+
+html.vle-on .message-app .badge-primary {
+  background: var(--vle-accent);
+}
+
+html.vle-on .message-app .message.clickable {
+  border-radius: 14px;
+}
+
+html.vle-on .message-app .message.send {
+  background: var(--vle-accent-soft) !important;
+}
+
+html.vle-on .message-app .message.received {
+  background: var(--vle-surface-2) !important;
+}
+
+html.vle-on .message-app [data-region='send-message-txt'] {
+  border-radius: var(--vle-radius-sm);
+}
+
+html.vle-on .message-app .bg-pulse-grey {
+  background: var(--vle-surface-2);
+}

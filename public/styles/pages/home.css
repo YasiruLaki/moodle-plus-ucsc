@@ -1,0 +1,47 @@
+/* Site home: course and category lists become cards; news posts read as cards. */
+html.vle-on body#page-site-index .coursebox {
+  margin-bottom: var(--vle-gap);
+  padding: var(--vle-space);
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body#page-site-index .coursebox .coursename a {
+  color: var(--vle-fg);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+html.vle-on body#page-site-index .course_category_tree .category {
+  margin-bottom: 6px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius-sm);
+  background: var(--vle-surface);
+}
+
+html.vle-on body#page-site-index .course_category_tree .categoryname {
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+html.vle-on body#page-site-index .course_category_tree .categoryname:hover {
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body#page-site-index .forumpost {
+  border-color: var(--vle-line) !important;
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body#page-site-index .activity-item {
+  padding: 10px 12px;
+  border-radius: var(--vle-radius-sm);
+}
+
+html.vle-on body#page-site-index .activity-item:hover {
+  background: var(--vle-surface-2);
+}

@@ -1,0 +1,35 @@
+/* Grades: readable report tables with sticky headers and zebra rows. */
+html.vle-on body.path-grade-report .generaltable,
+html.vle-on body.path-grade-report .user-grade {
+  overflow: hidden;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html.vle-on body.path-grade-report .generaltable thead th {
+  position: sticky;
+  top: 60px;
+  z-index: 1;
+  color: var(--vle-muted);
+  font-size: var(--vle-text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html.vle-on body.path-grade-report .generaltable tbody tr:nth-child(even) td {
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body.path-grade-report .generaltable td.c1,
+html.vle-on body.path-grade-report .user-grade .column-grade {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+html.vle-on body.path-grade-report .generaltable tr.emptyrow {
+  display: none;
+}

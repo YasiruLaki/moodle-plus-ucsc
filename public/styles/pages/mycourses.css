@@ -1,0 +1,74 @@
+/* My courses: search and filter bar up top, roomy course cards with progress. */
+html.vle-on body.pagelayout-mycourses .block_myoverview {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.vle-on body.pagelayout-mycourses .block_myoverview > .card-body {
+  padding: 0;
+}
+
+html.vle-on body.pagelayout-mycourses [data-region='filter'] {
+  gap: 8px;
+  margin-bottom: var(--vle-space);
+  padding: 10px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body.pagelayout-mycourses [data-region='filter'] .searchbar .form-control {
+  min-width: 260px;
+  height: 42px;
+}
+
+html.vle-on body.pagelayout-mycourses [data-region='filter'] .btn {
+  border-radius: var(--vle-radius-pill);
+}
+
+html.vle-on body.pagelayout-mycourses .card-deck.dashboard-card-deck {
+  gap: var(--vle-gap);
+}
+
+html.vle-on body.pagelayout-mycourses .dashboard-card {
+  overflow: hidden;
+  border-radius: var(--vle-radius);
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+html.vle-on body.pagelayout-mycourses .dashboard-card:hover {
+  box-shadow: var(--vle-shadow-lg);
+  transform: translateY(-1px);
+}
+
+html.vle-on body.pagelayout-mycourses .dashboard-card .card-img {
+  height: 96px;
+  border-radius: 0;
+}
+
+html.vle-on body.pagelayout-mycourses .dashboard-card .coursename {
+  color: var(--vle-fg);
+  font-weight: 650;
+}
+
+html.vle-on body.pagelayout-mycourses .progress {
+  height: 6px;
+  border-radius: var(--vle-radius-pill);
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body.pagelayout-mycourses .progress-bar {
+  background: var(--vle-accent);
+}
+
+html.vle-on body.pagelayout-mycourses .course-listitem,
+html.vle-on body.pagelayout-mycourses .course-summaryitem {
+  margin-bottom: 8px;
+  border: 1px solid var(--vle-line) !important;
+  border-radius: var(--vle-radius-sm);
+  background: var(--vle-surface);
+}
