@@ -4,14 +4,14 @@ UCSC Virtual Learning Environment For Students (VLE). Updated with every pull re
 Milestone details are in the [roadmap](docs/ROADMAP.md); the design is in the
 [extension plan](docs/reference/ugvle-plus-extension-plan.pdf).
 
-**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 70%**
+**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 78%**
 
 ```
 M0 Bootstrap        ██████████ 100%
 M1 Recon + scaffold ██████████ 100%
 M2 Theme layer      ██████████ 100%
 M3 Data layer       ██████████ 100%
-M4 Dashboard        ░░░░░░░░░░   0%   ← next, then MVP gate
+M4 Dashboard        ███░░░░░░░  30%   ← in progress, then MVP gate
 M5 Google sync      ░░░░░░░░░░   0%
 M6 Time-savers      ░░░░░░░░░░   0%
 M7 Hardening        ░░░░░░░░░░   0%
@@ -40,7 +40,7 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [x] Popup appearance controls
 - [x] Preview gallery (`npm run preview`) and CI screenshots
 
-### ✅ M3 · Data layer: PR pending
+### ✅ M3 · Data layer: [#4](https://github.com/YasiruLaki/moodle-plus-ucsc/pull/4)
 
 - [x] Main-world bridge for `M.cfg.sesskey`, with DOM fallback
 - [x] Batched Moodle AJAX client with typed, validated responses
@@ -48,9 +48,9 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [x] Adapter: page detection and selectors in one file
 - [x] Breakage guard: missing selectors fall back to stock UGVLE, noted in the popup
 
-### ⏳ M4 · Dashboard and deadlines
+### 🚧 M4 · Dashboard and deadlines
 
-- [ ] Deadline-first dashboard (due-soon timeline, course grid, search and filters)
+- [x] Deadline-first dashboard (due-soon timeline, course grid, search and filters)
 - [ ] Countdown chips on assignments and quizzes
 - [ ] Toolbar badge (items due in 48 h)
 - [ ] Course organiser (pin, hide, colour)
@@ -82,12 +82,13 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 
 | Check                   | Limit | Now     |
 | ----------------------- | ----- | ------- |
-| Theme CSS (raw)         | 40 KB | 13.5 KB |
-| JS on every page (gzip) | 30 KB | 3.2 KB  |
+| Theme CSS (raw)         | 40 KB | 14.0 KB |
+| JS on every page (gzip) | 30 KB | 7.5 KB  |
+| Dashboard module (gzip) | 25 KB | 16.9 KB |
 | Early script (gzip)     | 3 KB  | 1.5 KB  |
 
 ## Known findings
 
 - UGVLE blocks `mod_assign_get_submission_status`, `core_course_get_contents`, forum and
   grade functions over AJAX; those features read the page HTML instead (see recon).
-- Not yet smoke-tested on real UGVLE with the extension loaded; first check due at the M4 gate.
+- First real-UGVLE run: load `.output/chrome-mv3` unpacked (see README); feedback welcome.

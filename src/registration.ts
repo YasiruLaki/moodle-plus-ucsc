@@ -1,11 +1,11 @@
 import type { Browser } from '#imports';
-import { EXAM_EXCLUDES, MATCHES } from './adapter/ugvle';
+import { DASHBOARD_MATCHES, EXAM_EXCLUDES, MATCHES } from './adapter/ugvle';
 import type { Settings } from './settings';
 import { themeStylesheets } from './theme';
 
 type Registration = Browser.scripting.RegisteredContentScript;
 
-export const SCRIPT_IDS = ['vle-early', 'vle-bridge', 'vle-main'] as const;
+export const SCRIPT_IDS = ['vle-early', 'vle-bridge', 'vle-main', 'vle-dashboard'] as const;
 
 /**
  * Builds the exact content scripts to register for the given settings. Decided in the
@@ -37,6 +37,14 @@ export function buildRegistrations(settings: Settings): Registration[] {
       ...common,
       id: 'vle-main',
       js: ['content-scripts/main.js'],
+      runAt: 'document_idle',
+    },
+    {
+      ...common,
+      // Page modules are registered per URL, so each page loads only the code it needs.
+      matches: DASHBOARD_MATCHES,
+      id: 'vle-dashboard',
+      js: ['content-scripts/dashboard.js'],
       runAt: 'document_idle',
     },
   ];

@@ -48,6 +48,7 @@ describe('theme CSS', () => {
     for (const file of themeStylesheets({ theme: 'dark', density: 'compact', accent: 'teal' })) {
       const selectors = read(file)
         .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/@keyframes[^{]+\{(?:[^{}]*\{[^}]*\})*\s*\}/g, '')
         .replace(/@media[^{]+\{/g, '')
         .match(/[^{}]+(?=\{)/g)!
         .flatMap((group) => group.split(','))

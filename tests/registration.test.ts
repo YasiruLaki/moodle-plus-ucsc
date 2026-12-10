@@ -14,6 +14,7 @@ describe('buildRegistrations', () => {
       ['vle-early', 'document_start'],
       ['vle-bridge', 'document_idle'],
       ['vle-main', 'document_idle'],
+      ['vle-dashboard', 'document_idle'],
     ]);
   });
 

@@ -29,3 +29,23 @@ html.vle-on body#page-my-index .progress-bar {
 html.vle-on body#page-my-index [data-region='event-list-content'] .list-group-item {
   border-color: var(--vle-line);
 }
+
+/*
+ * The new dashboard replaces the Timeline block. Until it mounts, the old block keeps its
+ * space but stays invisible, so nothing flashes. If the script never mounts (a bug, or the
+ * extension crashed), the animation reveals the original block after 800 ms.
+ */
+html.vle-on body.pagelayout-mydashboard section[data-block='timeline'] {
+  visibility: hidden;
+  animation: vle-reveal 0s linear 800ms forwards;
+}
+
+html.vle-on.vle-dash-mounted body.pagelayout-mydashboard section[data-block='timeline'] {
+  display: none;
+}
+
+@keyframes vle-reveal {
+  to {
+    visibility: visible;
+  }
+}

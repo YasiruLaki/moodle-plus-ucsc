@@ -15,6 +15,12 @@
     "gzip": true
   },
   {
+    "name": "Dashboard module (dashboard page only)",
+    "path": ".output/chrome-mv3/content-scripts/dashboard.js",
+    "limit": "25 KB",
+    "gzip": true
+  },
+  {
     "name": "Theme CSS (all stylesheets, uncompressed)",
     "path": ".output/chrome-mv3/styles/**/*.css",
     "limit": "40 KB",
