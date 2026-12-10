@@ -266,3 +266,34 @@ html.vle-on .courseindex .courseindex-item.pageitem a {
 html.vle-on {
   scrollbar-color: var(--vle-line-strong) transparent;
 }
+
+/* Countdown chips added next to activities with deadlines */
+html.vle-on .vle-chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border-radius: var(--vle-radius-pill);
+  background: var(--vle-surface-2);
+  color: var(--vle-muted);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+html.vle-on .vle-chip.vle-u-overdue,
+html.vle-on .vle-chip.vle-u-red {
+  background: var(--vle-danger-soft);
+  color: var(--vle-danger);
+}
+
+html.vle-on .vle-chip.vle-u-amber {
+  background: var(--vle-warn-soft);
+  color: var(--vle-warn);
+}
+
+html.vle-on .vle-chip.vle-u-soon {
+  background: var(--vle-accent-soft);
+  color: var(--vle-accent-text);
+}
