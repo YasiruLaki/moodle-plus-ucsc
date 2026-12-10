@@ -1,0 +1,72 @@
+/*
+ * Approximates the parts of UGVLE's Boost theme that Bootstrap 4 alone does not cover, so
+ * the preview's "original" view looks like stock UGVLE. Preview only; never shipped.
+ */
+body {
+  padding-top: 60px;
+  background: rgb(230 237 237);
+}
+
+nav.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+  height: 60px;
+  gap: 24px;
+  padding: 0 24px;
+  background: rgb(6 91 122) !important;
+}
+
+nav.navbar .navbar-brand {
+  color: #fff;
+  font-weight: 700;
+}
+
+nav.navbar .nav-link {
+  color: rgb(255 255 255 / 0.85) !important;
+}
+
+nav.navbar .more-nav {
+  flex-direction: row;
+}
+
+#page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+#page-header {
+  margin-bottom: 16px;
+}
+
+.course-content ul,
+.course-content li,
+[data-for='cmlist'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li.course-section {
+  padding: 12px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+li.activity {
+  padding: 6px 0;
+}
+
+.drawer {
+  display: none;
+}
+
+.submissionstatustable .generaltable {
+  width: 100%;
+}
+
+.generaltable th {
+  width: 30%;
+}
