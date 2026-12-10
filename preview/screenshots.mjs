@@ -50,6 +50,19 @@ try {
       console.log(`✔ ${page}-${theme}.png`);
     }
   }
+  // The file viewer, opened from the course page with the sample PDF and slides.
+  for (const [name, link] of [
+    ['viewer-pdf', 'Lecture 1 handout'],
+    ['viewer-pptx', 'Lecture 1 slides'],
+  ]) {
+    await tab.goto(`${base}preview/?page=course&theme=light&width=1280px`);
+    const frame = tab.frameLocator('#frame');
+    await frame.getByText(link).first().click();
+    await frame.locator('#vle-file-viewer .dialog').waitFor();
+    await tab.waitForTimeout(name === 'viewer-pptx' ? 2500 : 1200);
+    await tab.locator('#frame').screenshot({ path: resolve(outDir, `${name}.png`) });
+    console.log(`✔ ${name}.png`);
+  }
 } finally {
   await browser.close();
   await server.close();

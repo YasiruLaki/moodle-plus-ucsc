@@ -4,10 +4,13 @@ import { DEFAULT_THEME, type ThemeSettings } from './theme';
 export interface Settings extends ThemeSettings {
   /** Global kill switch. When false, nothing is registered and every page is stock UGVLE. */
   enabled: boolean;
+  /** Open PDF and PowerPoint files in a viewer over the page instead of downloading them. */
+  previewFiles: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
+  previewFiles: true,
   ...DEFAULT_THEME,
 };
 

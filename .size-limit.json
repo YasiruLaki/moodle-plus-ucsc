@@ -1,9 +1,10 @@
 [
   {
-    "name": "JS on every page (early + main content scripts)",
+    "name": "JS on every page (early + main + file viewer)",
     "path": [
       ".output/chrome-mv3/content-scripts/early.js",
-      ".output/chrome-mv3/content-scripts/main.js"
+      ".output/chrome-mv3/content-scripts/main.js",
+      ".output/chrome-mv3/content-scripts/files.js"
     ],
     "limit": "30 KB",
     "gzip": true

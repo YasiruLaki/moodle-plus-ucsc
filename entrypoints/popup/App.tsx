@@ -121,6 +121,21 @@ export function App() {
       )}
 
       {settings?.enabled && (
+        <label class="row">
+          <span>
+            <strong>Preview files</strong>
+            <small>Open PDFs and slides without downloading</small>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={settings.previewFiles}
+            onChange={() => void updateAppearance({ previewFiles: !settings.previewFiles })}
+          />
+        </label>
+      )}
+
+      {settings?.enabled && (
         <section class="group" aria-label="Appearance">
           <Segmented<ThemeMode>
             label="Theme"

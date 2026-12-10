@@ -17,6 +17,10 @@ export default defineConfig({
       'A faster, deadline-first UGVLE with dark mode and reminders. Unofficial; works with Moodle.',
     permissions: ['storage', 'alarms', 'scripting'],
     host_permissions: ['https://ugvle.ucsc.cmb.ac.lk/*'],
+    // The sandboxed slide renderer is framed by the file viewer on UGVLE pages only.
+    web_accessible_resources: [
+      { resources: ['slides.html'], matches: ['https://ugvle.ucsc.cmb.ac.lk/*'] },
+    ],
     action: {
       default_title: APP_SHORT_NAME,
     },

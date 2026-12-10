@@ -297,3 +297,17 @@ html.vle-on .vle-chip.vle-u-soon {
   background: var(--vle-accent-soft);
   color: var(--vle-accent-text);
 }
+
+/* Resources that open in the file viewer get a small hint beside their name */
+html.vle-on [data-vle-preview] .activityname::after,
+html.vle-on [data-vle-preview] .instancename::after {
+  content: 'Preview';
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: var(--vle-radius-pill);
+  background: var(--vle-accent-soft);
+  color: var(--vle-accent-text);
+  font-size: 11px;
+  font-weight: 650;
+  vertical-align: middle;
+}

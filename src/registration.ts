@@ -60,5 +60,11 @@ export function buildRegistrations(settings: Settings): Registration[] {
       js: ['content-scripts/chips.js'],
       runAt: 'document_idle',
     },
+    {
+      ...common,
+      id: 'vle-files',
+      js: ['content-scripts/files.js'],
+      runAt: 'document_idle',
+    },
   ];
 }
