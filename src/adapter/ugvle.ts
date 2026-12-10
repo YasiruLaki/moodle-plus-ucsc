@@ -101,3 +101,30 @@ export const DASHBOARD_MATCHES = [`${ORIGIN}/my/`, `${ORIGIN}/my/?*`, `${ORIGIN}
 export function currentUserId(doc: Document): string | null {
   return doc.querySelector<HTMLElement>('.popover-region[data-userid]')?.dataset.userid ?? null;
 }
+
+/** Pages that get countdown chips: course pages and the activities that have deadlines. */
+export const CHIP_MATCHES = [
+  `${ORIGIN}/course/view.php*`,
+  `${ORIGIN}/mod/assign/view.php*`,
+  `${ORIGIN}/mod/quiz/view.php*`,
+];
+
+/** Moodle puts the course-module id on <body> as cmid-<id> on activity pages. */
+export function cmidFromBody(body: HTMLElement): number | null {
+  const match = /\bcmid-(\d+)\b/.exec(body.className);
+  return match ? Number(match[1]) : null;
+}
+
+export function activityItem(doc: Document, cmid: number): Element | null {
+  return doc.querySelector(`${SELECTORS.activity}[data-id="${cmid}"]`);
+}
+
+/** Course-module id from an activity URL such as /mod/assign/view.php?id=13. */
+export function cmidFromUrl(url: string): number | null {
+  try {
+    const id = Number(new URL(url).searchParams.get('id'));
+    return Number.isInteger(id) && id > 0 ? id : null;
+  } catch {
+    return null;
+  }
+}

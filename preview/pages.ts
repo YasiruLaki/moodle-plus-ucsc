@@ -31,9 +31,10 @@ export async function renderPage(state: PreviewState): Promise<string> {
     .map((href) => `<link rel="stylesheet" href="${href}">`)
     .join('');
   // Pages with extension UI get the same module the content script mounts.
+  const demo = state.page === 'dashboard' ? 'dashboard-demo' : 'chips-demo';
   const script =
-    !state.original && state.page === 'dashboard'
-      ? '<script type="module" src="/preview/dashboard-demo.ts"></script>'
+    !state.original && state.page !== 'calendar-export'
+      ? `<script type="module" src="/preview/${demo}.ts"></script>`
       : '';
   return html
     .replace('<html', state.original ? '<html' : '<html data-preview class="vle-on"')
