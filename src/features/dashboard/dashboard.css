@@ -325,6 +325,10 @@ button.icon:hover:not(:disabled) {
   list-style: none;
 }
 
+.course-item {
+  position: relative;
+}
+
 .course-row {
   display: flex;
   gap: 14px;
@@ -379,8 +383,77 @@ button.icon:hover:not(:disabled) {
   white-space: nowrap;
 }
 
-.star {
+.course-item[style] .course-row {
+  box-shadow:
+    inset 4px 0 0 var(--course-color),
+    var(--vle-shadow);
+}
+
+/* Organiser: small actions that appear on hover or focus, always visible for starred */
+.course-actions {
+  position: absolute;
+  top: 10px;
+  right: 104px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.course-item:hover .course-actions,
+.course-item:focus-within .course-actions {
+  opacity: 1;
+}
+
+.act {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vle-line);
+  border-radius: 50%;
+  background: var(--vle-surface);
+  color: var(--vle-muted);
+  font: 14px var(--vle-font);
+  cursor: pointer;
+}
+
+.act:hover {
+  border-color: var(--vle-accent);
+  color: var(--vle-accent-text);
+}
+
+.act.starred {
   color: #e0a200;
+}
+
+.course-item:has(.act.starred) .course-actions {
+  opacity: 1;
+}
+
+.course-item:has(.act.starred) .course-actions .act:not(.starred) {
+  opacity: 0;
+}
+
+.course-item:hover .course-actions .act,
+.course-item:focus-within .course-actions .act {
+  opacity: 1;
+}
+
+.colour .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: conic-gradient(#e5484d, #f5a524, #30a46c, #2f5bea, #8e4ec6, #e5484d);
+}
+
+.colour input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .progress {

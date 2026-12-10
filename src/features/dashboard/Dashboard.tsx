@@ -3,6 +3,7 @@ import { ORIGIN } from '../../adapter/ugvle';
 import type { DashboardData } from '../../moodle/api';
 import type { Course, Deadline } from '../../moodle/types';
 import { DISPLAY_TIME_ZONE, countdown, formatDue, urgencyOf } from '../deadlines/urgency';
+import type { CoursePref, CoursePrefs } from '../organiser/prefs-model';
 import { visibleCourses, visibleDeadlines, type CourseFilter, type DeadlineRange } from './model';
 
 export type LoadState =
@@ -15,11 +16,18 @@ export interface DashboardUser {
   initials: string;
 }
 
+export interface OrganiserActions {
+  onStar: (course: Course, starred: boolean) => void;
+  onPref: (course: Course, patch: CoursePref) => void;
+}
+
 export interface DashboardProps {
   state: LoadState;
   now: number;
   user?: DashboardUser | null;
   onRefresh?: () => void;
+  prefs?: CoursePrefs;
+  organiser?: OrganiserActions;
 }
 
 const RANGES: [DeadlineRange, string][] = [
@@ -45,7 +53,7 @@ function greeting(now: number): string {
   return hour < 12 ? 'Good morning,' : hour < 17 ? 'Good afternoon,' : 'Good evening,';
 }
 
-export function Dashboard({ state, now, user, onRefresh }: DashboardProps) {
+export function Dashboard({ state, now, user, onRefresh, prefs = {}, organiser }: DashboardProps) {
   const [query, setQuery] = useState('');
   const [range, setRange] = useState<DeadlineRange>('week');
   const [filter, setFilter] = useState<CourseFilter>('inprogress');
@@ -71,9 +79,13 @@ export function Dashboard({ state, now, user, onRefresh }: DashboardProps) {
     [data, query, range, now],
   );
   const courses = useMemo(
-    () => (data ? visibleCourses(data.courses, { query, filter, now }) : []),
-    [data, query, filter, now],
+    () => (data ? visibleCourses(data.courses, { query, filter, now, prefs }) : []),
+    [data, query, filter, now, prefs],
   );
+  const hiddenCount = Object.values(prefs).filter((p) => p.hidden).length;
+  const courseFilters: [CourseFilter, string][] = hiddenCount
+    ? [...COURSE_FILTERS, ['hidden', `Hidden (${hiddenCount})`]]
+    : COURSE_FILTERS;
 
   return (
     <div class="dash">
@@ -132,14 +144,14 @@ export function Dashboard({ state, now, user, onRefresh }: DashboardProps) {
           </a>
         </header>
         {!query && (
-          <Chips value={filter} options={COURSE_FILTERS} onChange={setFilter} label="Courses" />
+          <Chips value={filter} options={courseFilters} onChange={setFilter} label="Courses" />
         )}
         {state.status === 'loading' && <Skeleton kind="list" />}
         {data &&
           (courses.length ? (
             <ul class="ongoing">
               {courses.map((c) => (
-                <CourseRow key={c.id} course={c} />
+                <CourseRow key={c.id} course={c} pref={prefs[c.id]} organiser={organiser} />
               ))}
             </ul>
           ) : (
@@ -180,23 +192,28 @@ function DeadlineCard({ deadline: d, now }: { deadline: Deadline; now: number })
   );
 }
 
-function CourseRow({ course: c }: { course: Course }) {
+function CourseRow({
+  course: c,
+  pref,
+  organiser,
+}: {
+  course: Course;
+  pref?: CoursePref;
+  organiser?: OrganiserActions;
+}) {
   const progress = c.progress === null ? null : Math.round(c.progress);
+  const thumbStyle = pref?.color
+    ? { background: pref.color }
+    : c.courseimage
+      ? { backgroundImage: `url("${c.courseimage}")` }
+      : undefined;
   return (
-    <li>
+    <li class="course-item" style={pref?.color ? { '--course-color': pref.color } : undefined}>
       <a class="course-row" href={c.viewurl}>
-        <span
-          class="thumb"
-          style={c.courseimage ? { backgroundImage: `url("${c.courseimage}")` } : undefined}
-        />
+        <span class="thumb" style={thumbStyle} />
         <span class="course-main">
           <span class="course-top">
             <span class="tag">{c.shortname}</span>
-            {c.isfavourite && (
-              <span class="star" aria-label="Starred">
-                ★
-              </span>
-            )}
             <span class="continue">Continue ›</span>
           </span>
           <span class="course-name">{c.fullname}</span>
@@ -210,6 +227,49 @@ function CourseRow({ course: c }: { course: Course }) {
           )}
         </span>
       </a>
+      {organiser && (
+        <span class="course-actions">
+          <button
+            type="button"
+            class={c.isfavourite ? 'act starred' : 'act'}
+            aria-pressed={c.isfavourite}
+            aria-label={c.isfavourite ? `Unstar ${c.shortname}` : `Star ${c.shortname}`}
+            title={c.isfavourite ? 'Unstar' : 'Star (also in Moodle)'}
+            onClick={() => organiser.onStar(c, !c.isfavourite)}
+          >
+            {c.isfavourite ? '★' : '☆'}
+          </button>
+          <label class="act colour" title="Course colour">
+            <span class="dot" style={pref?.color ? { background: pref.color } : undefined} />
+            <input
+              type="color"
+              aria-label={`Colour for ${c.shortname}`}
+              value={pref?.color ?? '#2f5bea'}
+              onChange={(e) => organiser.onPref(c, { color: e.currentTarget.value })}
+            />
+          </label>
+          <button
+            type="button"
+            class="act"
+            aria-label={pref?.hidden ? `Show ${c.shortname} again` : `Hide ${c.shortname}`}
+            title={pref?.hidden ? 'Show on the dashboard' : 'Hide from the dashboard'}
+            onClick={() => organiser.onPref(c, pref?.hidden ? { hidden: false } : { hidden: true })}
+          >
+            {pref?.hidden ? '↺' : '✕'}
+          </button>
+          {pref?.color && (
+            <button
+              type="button"
+              class="act"
+              aria-label={`Reset colour for ${c.shortname}`}
+              title="Reset colour"
+              onClick={() => organiser.onPref(c, { color: undefined })}
+            >
+              ◌
+            </button>
+          )}
+        </span>
+      )}
     </li>
   );
 }
