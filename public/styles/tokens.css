@@ -16,7 +16,8 @@ html.vle-on {
   --vle-line: #e1e5ea;
   --vle-line-strong: #cbd2da;
 
-  --vle-accent: #2459e0;
+  --vle-accent: #0b6f8f;
+  --vle-brand: #065b7a;
   --vle-accent-fg: #ffffff;
   --vle-accent-text: var(--vle-accent);
   --vle-accent-soft: color-mix(in srgb, var(--vle-accent) 11%, transparent);

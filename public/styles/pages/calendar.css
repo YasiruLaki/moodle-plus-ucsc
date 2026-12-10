@@ -1,0 +1,122 @@
+/* Calendar: month grid as a clean card, today highlighted, events as coloured pills. */
+html.vle-on body.path-calendar .maincalendar {
+  padding: var(--vle-space);
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body.path-calendar .calendar-controls {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--vle-gap);
+}
+
+html.vle-on body.path-calendar .calendar-controls .current {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+html.vle-on body.path-calendar .calendar-controls .arrow_link {
+  padding: 6px 12px;
+  border-radius: var(--vle-radius-pill);
+  font-weight: 600;
+}
+
+html.vle-on body.path-calendar .calendar-controls .arrow_link:hover {
+  background: var(--vle-surface-2);
+  text-decoration: none;
+}
+
+html.vle-on body.path-calendar .calendarmonth {
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+
+html.vle-on body.path-calendar .calendarmonth th {
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--vle-muted);
+  font-size: var(--vle-text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+html.vle-on body.path-calendar .calendarmonth td {
+  height: 104px;
+  padding: 6px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius-sm);
+  background: var(--vle-surface);
+  vertical-align: top;
+}
+
+html.vle-on body.path-calendar .calendarmonth td.dayblank {
+  border-color: transparent;
+  background: transparent;
+}
+
+html.vle-on body.path-calendar .calendarmonth td.weekend {
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body.path-calendar .calendarmonth td.today {
+  border-color: var(--vle-accent);
+  box-shadow: inset 0 0 0 1px var(--vle-accent);
+}
+
+html.vle-on body.path-calendar .calendarmonth .day-number-circle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+html.vle-on body.path-calendar .calendarmonth td.today .day-number-circle {
+  background: var(--vle-accent);
+  color: #fff;
+}
+
+html.vle-on body.path-calendar .calendarmonth [data-region='event-item'] {
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--vle-accent-soft);
+  font-size: 12px;
+}
+
+html.vle-on body.path-calendar .calendarmonth [data-region='event-item'] a {
+  color: var(--vle-accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html.vle-on body.path-calendar .eventlist .event.card {
+  margin-bottom: var(--vle-gap);
+  border-left: 4px solid var(--vle-accent);
+}
+
+html.vle-on body.path-calendar .eventlist .card-header {
+  border-bottom-color: var(--vle-line);
+  background: transparent;
+}
+
+html.vle-on body.path-calendar .eventlist .card-footer {
+  border-top-color: var(--vle-line);
+}
+
+html.vle-on body.path-calendar .calendarwrapper > .header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--vle-gap);
+}
+
+html.vle-on body.path-calendar .cal_courses_flt {
+  width: auto;
+  min-width: 220px;
+}

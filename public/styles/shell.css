@@ -1,0 +1,227 @@
+/*
+ * Page shell shared by every page: navbar, user menu, course tabs, page header, breadcrumbs,
+ * drawers, footer and popovers. The navbar keeps UGVLE's own background and UCSC logo; only
+ * what sits on top of it is restyled.
+ */
+
+/* Navbar: clear, large targets on the UGVLE bar */
+html.vle-on nav.navbar {
+  min-height: 60px;
+}
+
+html.vle-on .primary-navigation .moremenu .nav-link,
+html.vle-on #usernavigation .nav-link,
+html.vle-on #usernavigation .popover-region-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0 2px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--vle-radius-pill);
+  color: rgb(255 255 255 / 0.9) !important;
+  font-weight: 600;
+  transition: background-color 120ms ease;
+}
+
+html.vle-on .primary-navigation .moremenu .nav-link:hover,
+html.vle-on #usernavigation .popover-region-toggle:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff !important;
+}
+
+html.vle-on .primary-navigation .moremenu .nav-link.active {
+  background: rgb(255 255 255 / 0.22);
+  color: #fff !important;
+}
+
+html.vle-on #usernavigation .popover-region-toggle {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+
+html.vle-on #usernavigation .count-container {
+  border: 2px solid var(--vle-brand);
+  background: #e5484d;
+  font-weight: 700;
+}
+
+html.vle-on #usernavigation .usermenu .avatar,
+html.vle-on #usernavigation .usermenu .userinitials {
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6);
+}
+
+html.vle-on nav.navbar :focus-visible {
+  outline-color: #fff;
+}
+
+/* Popovers (notifications, messages) and the message drawer */
+html.vle-on .popover-region-container {
+  overflow: hidden;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow-lg);
+}
+
+html.vle-on .popover-region-header-container,
+html.vle-on .popover-region-footer-container {
+  background: var(--vle-surface-2);
+  border-color: var(--vle-line);
+}
+
+html.vle-on .content-item-container {
+  border-color: var(--vle-line);
+  color: var(--vle-fg);
+}
+
+html.vle-on .content-item-container.unread {
+  background: var(--vle-accent-soft);
+}
+
+html.vle-on .message-drawer,
+html.vle-on .drawer.drawer-right[data-region='right-hand-drawer'] {
+  border-left: 1px solid var(--vle-line);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow-lg);
+}
+
+/* Page header and breadcrumbs */
+html.vle-on #page-header {
+  margin-bottom: var(--vle-space);
+}
+
+html.vle-on #page-header .breadcrumb {
+  margin-bottom: 4px;
+  font-size: var(--vle-text-sm);
+}
+
+html.vle-on #page-header .breadcrumb-item a {
+  color: var(--vle-muted);
+}
+
+html.vle-on #page-header .breadcrumb-item a:hover {
+  color: var(--vle-accent-text);
+}
+
+html.vle-on .page-context-header .page-header-image img {
+  border-radius: var(--vle-radius-sm);
+}
+
+/* Course tabs (Course, Participants, Grades, …) as pills */
+html.vle-on .secondary-navigation {
+  margin-bottom: var(--vle-space);
+  padding: 6px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on .secondary-navigation .nav-tabs {
+  gap: 4px;
+  border: 0;
+}
+
+html.vle-on .secondary-navigation .nav-tabs .nav-link {
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--vle-radius-sm);
+  background: transparent;
+  color: var(--vle-muted);
+  font-weight: 600;
+}
+
+html.vle-on .secondary-navigation .nav-tabs .nav-link:hover {
+  background: var(--vle-surface-2);
+  color: var(--vle-fg);
+}
+
+html.vle-on .secondary-navigation .nav-tabs .nav-link.active {
+  background: var(--vle-accent-soft);
+  color: var(--vle-accent-text);
+}
+
+html.vle-on .tertiary-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--vle-space);
+}
+
+/* Drawers: the course index and blocks drawer read like a sidebar */
+html.vle-on .drawer .drawerheader {
+  border-bottom: 1px solid var(--vle-line);
+}
+
+html.vle-on .drawer-toggler .btn,
+html.vle-on .drawer-toggles .btn {
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius-pill);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+  color: var(--vle-fg);
+}
+
+html.vle-on .courseindex .courseindex-section-title {
+  font-weight: 650;
+}
+
+html.vle-on .courseindex .courseindex-link {
+  color: var(--vle-fg);
+}
+
+/* Footer */
+html.vle-on #page-footer .footer-content-popover {
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+}
+
+html.vle-on #page-footer .btn-footer-popover {
+  border-radius: 50%;
+  background: var(--vle-brand);
+  color: #fff;
+  box-shadow: var(--vle-shadow-lg);
+}
+
+/* Accessibility: visible focus, comfortable targets, readable links */
+html.vle-on .btn,
+html.vle-on .custom-select,
+html.vle-on .form-control:not(textarea) {
+  min-height: 38px;
+}
+
+html.vle-on [role='main'] p a:not(.btn),
+html.vle-on [role='main'] li a:not(.btn):not(.nav-link):not(.dropdown-item):not(.aalink) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+html.vle-on .sr-only-focusable:focus,
+html.vle-on a.sr-only-focusable:active {
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: var(--vle-radius-sm);
+  background: var(--vle-accent);
+  color: #fff;
+}
+
+@media (prefers-contrast: more) {
+  html.vle-on {
+    --vle-muted: var(--vle-fg);
+    --vle-line: var(--vle-line-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vle-on *,
+  html.vle-on *::before,
+  html.vle-on *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

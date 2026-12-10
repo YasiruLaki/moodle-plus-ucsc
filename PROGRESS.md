@@ -4,14 +4,14 @@ UCSC Virtual Learning Environment For Students (VLE). Updated with every pull re
 Milestone details are in the [roadmap](docs/ROADMAP.md); the design is in the
 [extension plan](docs/reference/ugvle-plus-extension-plan.pdf).
 
-**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 85%**
+**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 90%**
 
 ```
 M0 Bootstrap        ██████████ 100%
 M1 Recon + scaffold ██████████ 100%
 M2 Theme layer      ██████████ 100%
 M3 Data layer       ██████████ 100%
-M4 Dashboard        ██████░░░░  60%   ← in progress, then MVP gate
+M4 Dashboard        ████████░░  80%   ← in progress, then MVP gate
 M5 Google sync      ░░░░░░░░░░   0%
 M6 Time-savers      ░░░░░░░░░░   0%
 M7 Hardening        ░░░░░░░░░░   0%
@@ -55,6 +55,9 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [x] Toolbar badge (items due in 48 h)
 - [ ] Course organiser (pin, hide, colour)
 - [ ] Exam-safe mode inside Safe Exam Browser (quiz attempts already excluded)
+- [x] Full-page revamp: login, navbar, home, My courses, course, activities, calendar,
+      messages, forums, grades, profile; UGVLE teal kept as the default accent
+- [x] App layout: sidebar navigation with courses, course hero with stat tiles, home tiles
 - [ ] **MVP gate:** budget met + one week of daily use → tag `v0.1.0`
 
 ### ⏳ M5 · Google sync and reminders
@@ -64,7 +67,7 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [ ] Desktop notifications and 7:00 AM summary
 - [ ] Submission status from the assignment page
 
-### ⏳ M6 · Time-savers
+### ⏳ M6 · Time-savers (file preview pulled forward)
 
 - [ ] Command palette (Ctrl+K), new since last visit, announcements inbox
 - [ ] Bulk download, side-panel preview, session guard, draft autosave
@@ -82,10 +85,10 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 
 | Check                   | Limit | Now     |
 | ----------------------- | ----- | ------- |
-| Theme CSS (raw)         | 40 KB | 14.0 KB |
-| JS on every page (gzip) | 30 KB | 7.5 KB  |
+| Theme CSS (minified)    | 40 KB | 31.1 KB |
+| JS on every page (gzip) | 30 KB | 11.4 KB |
 | Dashboard module (gzip) | 25 KB | 16.9 KB |
-| Early script (gzip)     | 3 KB  | 1.5 KB  |
+| Early script (gzip)     | 6 KB  | 3.0 KB  |
 
 ## Known findings
 

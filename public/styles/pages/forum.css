@@ -1,0 +1,45 @@
+/* Forums: discussion list as a clean table card; posts as cards with clear authors. */
+html.vle-on body.path-mod-forum .discussion-list {
+  overflow: hidden;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html.vle-on body.path-mod-forum .discussion-list th {
+  border-top: 0;
+  background: var(--vle-surface-2);
+  color: var(--vle-muted);
+  font-size: var(--vle-text-sm);
+}
+
+html.vle-on body.path-mod-forum .discussion-list .discussion:hover {
+  background: var(--vle-accent-soft);
+}
+
+html.vle-on body.path-mod-forum .discussion-list .topic a {
+  color: var(--vle-fg);
+  font-weight: 600;
+}
+
+html.vle-on body.path-mod-forum .forumpost {
+  margin-bottom: var(--vle-gap);
+  border: 1px solid var(--vle-line) !important;
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body.path-mod-forum .forumpost .author-info {
+  font-weight: 600;
+}
+
+html.vle-on body.path-mod-forum .simplesearchform .form-control {
+  border-radius: var(--vle-radius-pill) 0 0 var(--vle-radius-pill);
+}
+
+html.vle-on body.path-mod-forum .simplesearchform .btn-submit {
+  border-radius: 0 var(--vle-radius-pill) var(--vle-radius-pill) 0;
+}

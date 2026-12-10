@@ -2,11 +2,17 @@ import { browser, defineContentScript } from '#imports';
 import {
   EXAM_EXCLUDES,
   MATCHES,
+  currentUserId,
   detectPage,
   isExamPage,
   missingSelectors,
 } from '@/src/adapter/ugvle';
 import { reportPageHealth } from '@/src/breakage';
+import { COURSES_FRESH_MS, coursesItem, saveCourses } from '@/src/features/courses/store';
+import { fetchCourses } from '@/src/moodle/api';
+import { requestBridgeInfo } from '@/src/moodle/bridge';
+import { createMoodleClient } from '@/src/moodle/client';
+import { SIDEBAR_ID, fillSidebarCourses } from '@/src/ui/sidebar';
 import type { ContentMessage, PageState } from '@/src/messages';
 import {
   ACTIVE_CLASS,
@@ -23,6 +29,7 @@ export default defineContentScript({
   registration: 'runtime',
   main() {
     const url = new URL(location.href);
+    void fillCourses(url);
     const examSafe = isExamPage(url, navigator.userAgent);
     const page = detectPage(document.body);
     let enabled = true;
@@ -60,3 +67,23 @@ export default defineContentScript({
     );
   },
 });
+
+/** Lists the student's courses in the sidebar: cache first, refreshed every 30 minutes. */
+async function fillCourses(url: URL) {
+  const aside = document.getElementById(SIDEBAR_ID);
+  if (!aside) return;
+  const userId = currentUserId(document) ?? 'me';
+  const saved = await coursesItem.getValue();
+  const mine = saved?.userId === userId ? saved : null;
+  if (mine) fillSidebarCourses(aside, mine.items, url);
+  if (mine && Date.now() - mine.savedAt < COURSES_FRESH_MS) return;
+  const info = await requestBridgeInfo();
+  if (!info) return;
+  try {
+    await saveCourses(await fetchCourses(createMoodleClient(info)), userId);
+    const fresh = await coursesItem.getValue();
+    if (fresh) fillSidebarCourses(aside, fresh.items, url);
+  } catch {
+    // The navigation part of the sidebar works without the course list.
+  }
+}

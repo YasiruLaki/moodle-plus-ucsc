@@ -7,7 +7,19 @@ import { createServer } from 'vite';
 
 const root = resolve(import.meta.dirname, '..');
 const outDir = resolve(root, '.output/preview');
-const pages = ['dashboard', 'course', 'assign', 'assign-submitted', 'calendar-export'];
+const pages = [
+  'login',
+  'home',
+  'dashboard',
+  'mycourses',
+  'course',
+  'assign',
+  'calendar',
+  'messages',
+  'forum',
+  'grades',
+  'profile',
+];
 const themes = ['light', 'dark'];
 
 const server = await createServer({

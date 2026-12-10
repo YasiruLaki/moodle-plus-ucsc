@@ -1,0 +1,38 @@
+/* Profile and preferences: sections become a grid of cards. */
+html.vle-on body#page-user-profile .userprofile .profile_tree {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--vle-gap);
+  column-count: initial;
+}
+
+html.vle-on body#page-user-profile .userprofile .card {
+  margin: 0;
+}
+
+html.vle-on body#page-user-profile .userprofile .card .lead {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+html.vle-on body#page-user-profile .contentnode dt {
+  color: var(--vle-muted);
+  font-size: var(--vle-text-sm);
+  font-weight: 600;
+}
+
+html.vle-on body#page-user-preferences .card,
+html.vle-on body.pagelayout-admin #region-main > .card {
+  border-radius: var(--vle-radius);
+}
+
+html.vle-on body.pagelayout-admin [data-region='notification-area'] {
+  overflow: hidden;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+}
+
+html.vle-on body.pagelayout-admin [data-region='notification-area'] .control-area {
+  border-color: var(--vle-line);
+}
