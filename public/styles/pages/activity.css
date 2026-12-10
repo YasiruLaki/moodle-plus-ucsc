@@ -1,0 +1,48 @@
+/* Activity pages (assignment, quiz info, resources): clear dates and status. */
+html.vle-on body.pagelayout-incourse .activity-header {
+  padding: var(--vle-space);
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+}
+
+html.vle-on body.pagelayout-incourse [data-region='activity-dates'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html.vle-on body.pagelayout-incourse [data-region='activity-dates'] > div {
+  padding: 4px 12px;
+  border-radius: var(--vle-radius-pill);
+  background: var(--vle-surface-2);
+  font-size: var(--vle-text-sm);
+}
+
+html.vle-on body.path-mod-assign .submissionstatustable .generaltable {
+  overflow: hidden;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html.vle-on body.path-mod-assign .submissionstatussubmitted {
+  background: var(--vle-ok-soft) !important;
+  color: var(--vle-ok);
+  font-weight: 600;
+}
+
+html.vle-on body.path-mod-assign .overdue,
+html.vle-on body.path-mod-assign .latesubmission {
+  background: var(--vle-danger-soft) !important;
+  color: var(--vle-danger);
+  font-weight: 600;
+}
+
+html.vle-on body.path-mod-assign .timeremaining,
+html.vle-on body.path-mod-assign .submissionstatusnew {
+  background: var(--vle-warn-soft) !important;
+  color: var(--vle-warn);
+  font-weight: 600;
+}

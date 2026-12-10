@@ -1,0 +1,269 @@
+/*
+ * Global reskin for every UGVLE page (Moodle 4.x, Boost, Bootstrap 4).
+ * Scoped under html.vle-on; colours come from tokens.css so dark mode is a token swap.
+ * The navbar background is left alone: it carries the UCSC logo.
+ */
+
+/* Canvas and type */
+html.vle-on body {
+  background: var(--vle-bg);
+  color: var(--vle-fg);
+  font-family: var(--vle-font);
+  font-size: var(--vle-text);
+  line-height: var(--vle-leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.vle-on #page,
+html.vle-on #page-wrapper,
+html.vle-on #topofscroll,
+html.vle-on .main-inner,
+html.vle-on #page.drawers {
+  background: transparent;
+}
+
+html.vle-on h1,
+html.vle-on h2,
+html.vle-on h3,
+html.vle-on h4,
+html.vle-on h5,
+html.vle-on .h1,
+html.vle-on .h2,
+html.vle-on .h3,
+html.vle-on .h4,
+html.vle-on .h5 {
+  color: var(--vle-fg);
+  font-family: var(--vle-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+html.vle-on #page-header h1,
+html.vle-on #page-header .h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html.vle-on a {
+  color: var(--vle-accent-text);
+}
+
+html.vle-on .text-muted,
+html.vle-on .dimmed_text,
+html.vle-on small {
+  color: var(--vle-muted) !important;
+}
+
+html.vle-on hr {
+  border-color: var(--vle-line);
+}
+
+html.vle-on :focus-visible {
+  outline: 2px solid var(--vle-accent);
+  outline-offset: 2px;
+}
+
+/* Navbar: keep the UCSC background and logo; tidy the links on top of it */
+html.vle-on nav.navbar {
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08);
+}
+
+html.vle-on .primary-navigation .nav-link {
+  border-radius: var(--vle-radius-sm);
+  font-weight: 550;
+}
+
+html.vle-on .primary-navigation .nav-link.active {
+  border-bottom-color: transparent;
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* Surfaces: cards, blocks, drawers, menus, modals */
+html.vle-on .card,
+html.vle-on .block,
+html.vle-on .modal-content,
+html.vle-on .dropdown-menu,
+html.vle-on .popover,
+html.vle-on .list-group-item {
+  background-color: var(--vle-surface);
+  border-color: var(--vle-line);
+  color: var(--vle-fg);
+}
+
+html.vle-on .card,
+html.vle-on .block {
+  border-radius: var(--vle-radius);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on .card-body {
+  padding: var(--vle-space);
+}
+
+html.vle-on .card-title,
+html.vle-on .block .card-title {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+html.vle-on .dropdown-menu,
+html.vle-on .popover,
+html.vle-on .modal-content {
+  border-radius: var(--vle-radius-sm);
+  box-shadow: var(--vle-shadow-lg);
+}
+
+html.vle-on .dropdown-item {
+  color: var(--vle-fg);
+  border-radius: 6px;
+}
+
+html.vle-on .dropdown-item:hover,
+html.vle-on .dropdown-item:focus {
+  background: var(--vle-accent-soft);
+  color: var(--vle-fg);
+}
+
+html.vle-on .drawer {
+  background-color: var(--vle-surface);
+  border-color: var(--vle-line);
+}
+
+html.vle-on .bg-white:not(.navbar),
+html.vle-on .bg-light {
+  background-color: var(--vle-surface) !important;
+}
+
+html.vle-on .border,
+html.vle-on .border-top,
+html.vle-on .border-bottom {
+  border-color: var(--vle-line) !important;
+}
+
+html.vle-on #page-footer {
+  background: var(--vle-surface) !important;
+  color: var(--vle-muted);
+  border-top: 1px solid var(--vle-line);
+}
+
+/* Buttons */
+html.vle-on .btn {
+  border-radius: var(--vle-radius-sm);
+  font-weight: 550;
+}
+
+html.vle-on .btn-primary {
+  background-color: var(--vle-accent);
+  border-color: var(--vle-accent);
+  color: #fff;
+}
+
+html.vle-on .btn-primary:hover,
+html.vle-on .btn-primary:focus {
+  background-color: color-mix(in srgb, var(--vle-accent) 88%, black);
+  border-color: color-mix(in srgb, var(--vle-accent) 88%, black);
+}
+
+html.vle-on .btn-secondary,
+html.vle-on .btn-outline-secondary {
+  background-color: var(--vle-surface-2);
+  border-color: var(--vle-line);
+  color: var(--vle-fg);
+}
+
+html.vle-on .btn-secondary:hover,
+html.vle-on .btn-outline-secondary:hover {
+  border-color: var(--vle-line-strong);
+  background-color: var(--vle-surface);
+}
+
+html.vle-on .btn-link {
+  color: var(--vle-accent-text);
+}
+
+/* Forms */
+html.vle-on .form-control,
+html.vle-on .custom-select,
+html.vle-on input[type='search'],
+html.vle-on textarea {
+  background-color: var(--vle-surface);
+  border-color: var(--vle-line-strong);
+  border-radius: var(--vle-radius-sm);
+  color: var(--vle-fg);
+}
+
+html.vle-on .form-control:focus,
+html.vle-on .custom-select:focus {
+  border-color: var(--vle-accent);
+  box-shadow: 0 0 0 3px var(--vle-accent-soft);
+}
+
+/* Tables */
+html.vle-on .table,
+html.vle-on .generaltable {
+  color: var(--vle-fg);
+}
+
+html.vle-on .table th,
+html.vle-on .table td,
+html.vle-on .generaltable th,
+html.vle-on .generaltable td {
+  border-color: var(--vle-line);
+}
+
+html.vle-on .generaltable thead th,
+html.vle-on .generaltable tbody th {
+  background: var(--vle-surface-2);
+  font-weight: 600;
+}
+
+html.vle-on .table-hover tbody tr:hover,
+html.vle-on .generaltable tbody tr:hover {
+  background: var(--vle-accent-soft);
+  color: var(--vle-fg);
+}
+
+/* Badges become pill chips */
+html.vle-on .badge {
+  border-radius: var(--vle-radius-pill);
+  padding: 0.3em 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Breadcrumbs, alerts, pagination */
+html.vle-on .breadcrumb {
+  background: transparent;
+  padding-left: 0;
+}
+
+html.vle-on .alert {
+  border-radius: var(--vle-radius-sm);
+}
+
+html.vle-on .page-link {
+  background: var(--vle-surface);
+  border-color: var(--vle-line);
+  color: var(--vle-accent-text);
+}
+
+/* Course index drawer as a sidebar: active item on a soft pill */
+html.vle-on .courseindex .courseindex-item {
+  border-radius: var(--vle-radius-sm);
+}
+
+html.vle-on .courseindex .courseindex-item.pageitem,
+html.vle-on .courseindex .courseindex-item:hover {
+  background: var(--vle-accent-soft);
+  color: var(--vle-accent-text);
+}
+
+html.vle-on .courseindex .courseindex-item.pageitem a {
+  color: var(--vle-accent-text);
+}
+
+/* Scrollbars */
+html.vle-on {
+  scrollbar-color: var(--vle-line-strong) transparent;
+}
