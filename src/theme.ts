@@ -43,6 +43,6 @@ export function themeStylesheets(settings: ThemeSettings): string[] {
   if (settings.theme === 'dark') css.push('styles/dark.css');
   if (settings.theme === 'system') css.push('styles/dark-system.css');
   if (settings.density === 'compact') css.push('styles/compact.css');
-  css.push('styles/base.css', 'styles/shell.css', ...PAGE_STYLESHEETS);
+  css.push('styles/base.css', 'styles/shell.css', 'styles/layout.css', ...PAGE_STYLESHEETS);
   return css;
 }

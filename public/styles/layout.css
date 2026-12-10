@@ -1,0 +1,274 @@
+/*
+ * App layout: a white sidebar with icon navigation beside the content, under UGVLE's own top
+ * bar (which keeps the UCSC logo). The sidebar is built at document_start, and its width is
+ * reserved here, so the page never shifts. Below 1100 px Moodle's own menu takes over.
+ */
+html.vle-on {
+  --vle-sidebar: 248px;
+}
+
+@media (min-width: 1100px) {
+  html.vle-on.vle-has-sidebar #vle-sidebar {
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    /* Overrides the inline display: none the sidebar is created with */
+    display: flex !important;
+    flex-direction: column;
+    gap: 18px;
+    width: var(--vle-sidebar);
+    padding: 18px 14px;
+    overflow-y: auto;
+    border-right: 1px solid var(--vle-line);
+    background: var(--vle-surface);
+    font: 500 14.5px / 1.3 var(--vle-font);
+  }
+
+  html.vle-on.vle-has-sidebar #page-wrapper {
+    padding-left: var(--vle-sidebar);
+  }
+
+  /* Moodle's left drawer (course index) opens beside the sidebar, not under it */
+  html.vle-on.vle-has-sidebar .drawer.drawer-left {
+    left: var(--vle-sidebar);
+  }
+
+  /* The sidebar replaces the top links; the bar keeps the logo and the user icons */
+  html.vle-on.vle-has-sidebar nav.navbar .primary-navigation {
+    display: none;
+  }
+}
+
+html.vle-on #vle-sidebar .vle-nav-group {
+  display: grid;
+  gap: 2px;
+}
+
+html.vle-on #vle-sidebar .vle-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--vle-radius-sm);
+  color: var(--vle-muted);
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+html.vle-on #vle-sidebar .vle-nav-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.vle-on #vle-sidebar .vle-nav-item svg {
+  flex: none;
+}
+
+html.vle-on #vle-sidebar .vle-nav-item:hover {
+  background: var(--vle-surface-2);
+  color: var(--vle-fg);
+}
+
+html.vle-on #vle-sidebar .vle-nav-item.is-current {
+  background: var(--vle-accent-soft);
+  color: var(--vle-accent-text);
+  font-weight: 650;
+}
+
+html.vle-on #vle-sidebar .vle-nav-heading {
+  margin: 0 0 6px;
+  padding: 0 12px;
+  color: var(--vle-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html.vle-on #vle-sidebar .vle-nav-courses {
+  padding-top: 14px;
+  border-top: 1px solid var(--vle-line);
+}
+
+/* Content column: a comfortable reading width with generous room around it */
+html.vle-on #topofscroll,
+html.vle-on #page.drawers .main-inner {
+  max-width: 1240px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-top: 28px;
+}
+
+html.vle-on #page.drawers .main-inner {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Page title area reads like the references: big title, quiet breadcrumbs */
+html.vle-on #page-header .page-header-headings h1,
+html.vle-on #page-header .page-header-headings .h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem);
+  line-height: 1.2;
+}
+
+/* Course page hero: a banner in the UGVLE colours with stat tiles reserved below it */
+html.vle-on body.path-course-view #page-header {
+  position: relative;
+  padding: 28px 28px 112px;
+  border-radius: calc(var(--vle-radius) + 4px);
+  background:
+    radial-gradient(circle at 85% -20%, rgb(255 255 255 / 0.22), transparent 45%),
+    radial-gradient(circle at 10% 120%, rgb(255 255 255 / 0.12), transparent 40%),
+    linear-gradient(120deg, var(--vle-brand), var(--vle-accent));
+  box-shadow: var(--vle-shadow-lg);
+  color: #fff;
+}
+
+html.vle-on body.path-course-view #page-header h1,
+html.vle-on body.path-course-view #page-header .h2,
+html.vle-on body.path-course-view #page-header .breadcrumb-item a,
+html.vle-on body.path-course-view #page-header .breadcrumb-item {
+  color: #fff;
+}
+
+html.vle-on body.path-course-view #page-header .breadcrumb-item a {
+  opacity: 0.85;
+}
+
+html.vle-on .vle-course-stats {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+html.vle-on .vle-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--vle-radius-sm);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+  color: var(--vle-fg);
+}
+
+html.vle-on .vle-stat small {
+  display: block;
+  color: var(--vle-muted);
+  font-size: 12px;
+}
+
+html.vle-on .vle-stat strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+html.vle-on .vle-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--vle-accent-soft);
+  color: var(--vle-accent-text);
+}
+
+html.vle-on .vle-stat-play {
+  background: var(--vle-ok-soft);
+  color: var(--vle-ok);
+}
+
+html.vle-on .vle-stat-assign {
+  background: var(--vle-warn-soft);
+  color: var(--vle-warn);
+}
+
+html.vle-on .vle-stat-quiz {
+  background: color-mix(in srgb, #6a3fc1 14%, transparent);
+  color: #6a3fc1;
+}
+
+@media (max-width: 700px) {
+  html.vle-on body.path-course-view #page-header {
+    padding-bottom: 28px;
+  }
+
+  html.vle-on .vle-course-stats {
+    position: static;
+    margin-top: 16px;
+  }
+}
+
+/* Activity rows: icon tile, name, and room to breathe */
+html.vle-on .activity-item .activityiconcontainer {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+html.vle-on .activity-item .activityname .instancename,
+html.vle-on .activity-item .activityname a {
+  font-weight: 600;
+}
+
+/* Site home: the welcome text becomes a hero card, resources a grid of tiles */
+html.vle-on body#page-site-index .sitetopic,
+html.vle-on body#page-site-index #frontpage-site-summary,
+html.vle-on body#page-site-index [role='main'] > .course-content {
+  padding: calc(var(--vle-space) * 1.4);
+  border: 1px solid var(--vle-line);
+  border-radius: calc(var(--vle-radius) + 4px);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body#page-site-index .sitetopic ul.section,
+html.vle-on body#page-site-index [role='main'] > .course-content ul.section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--vle-gap);
+  margin: var(--vle-space) 0 0;
+  padding: 0;
+}
+
+html.vle-on body#page-site-index li.activity {
+  margin: 0;
+  list-style: none;
+}
+
+html.vle-on body#page-site-index li.activity .activity-item {
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+html.vle-on body#page-site-index li.activity .activity-item:hover {
+  border-color: color-mix(in srgb, var(--vle-accent) 40%, var(--vle-line));
+  box-shadow: var(--vle-shadow-lg);
+  transform: translateY(-1px);
+}
+
+/* Right-hand block drawer: blocks as tidy cards */
+html.vle-on #theme_boost-drawers-blocks .block {
+  border-radius: var(--vle-radius);
+}
+
+html.vle-on #theme_boost-drawers-blocks .block .card-title {
+  font-size: 1rem;
+}
