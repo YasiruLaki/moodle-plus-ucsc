@@ -28,7 +28,11 @@ try {
       await tab.goto(`${base}preview/?page=${page}&theme=${theme}&width=1280px`);
       const frame = tab.frameLocator('#frame');
       await frame.locator('body').waitFor();
-      await tab.waitForTimeout(150);
+      await tab.waitForTimeout(250);
+      // A Vite error overlay means a module failed to load: fail instead of saving it.
+      if (await frame.locator('vite-error-overlay').count()) {
+        throw new Error(`${page}-${theme}: module error in the preview, see npm run preview`);
+      }
       const file = resolve(outDir, `${page}-${theme}.png`);
       await tab.locator('#frame').screenshot({ path: file });
       console.log(`✔ ${page}-${theme}.png`);
