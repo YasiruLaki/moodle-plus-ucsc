@@ -4,14 +4,14 @@ UCSC Virtual Learning Environment For Students (VLE). Updated with every pull re
 Milestone details are in the [roadmap](docs/ROADMAP.md); the design is in the
 [extension plan](docs/reference/ugvle-plus-extension-plan.pdf).
 
-**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 85%**
+**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 90%**
 
 ```
 M0 Bootstrap        ██████████ 100%
 M1 Recon + scaffold ██████████ 100%
 M2 Theme layer      ██████████ 100%
 M3 Data layer       ██████████ 100%
-M4 Dashboard        ██████░░░░  60%   ← in progress, then MVP gate
+M4 Dashboard        ████████░░  80%   ← in progress, then MVP gate
 M5 Google sync      ░░░░░░░░░░   0%
 M6 Time-savers      ░░░░░░░░░░   0%
 M7 Hardening        ░░░░░░░░░░   0%
@@ -55,6 +55,8 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [x] Toolbar badge (items due in 48 h)
 - [ ] Course organiser (pin, hide, colour)
 - [ ] Exam-safe mode inside Safe Exam Browser (quiz attempts already excluded)
+- [x] Full-page revamp: login, navbar, home, My courses, course, activities, calendar,
+      messages, forums, grades, profile; UGVLE teal kept as the default accent
 - [ ] **MVP gate:** budget met + one week of daily use → tag `v0.1.0`
 
 ### ⏳ M5 · Google sync and reminders
