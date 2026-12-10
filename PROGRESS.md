@@ -4,14 +4,14 @@ UCSC Virtual Learning Environment For Students (VLE). Updated with every pull re
 Milestone details are in the [roadmap](docs/ROADMAP.md); the design is in the
 [extension plan](docs/reference/ugvle-plus-extension-plan.pdf).
 
-**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 78%**
+**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 85%**
 
 ```
 M0 Bootstrap        ██████████ 100%
 M1 Recon + scaffold ██████████ 100%
 M2 Theme layer      ██████████ 100%
 M3 Data layer       ██████████ 100%
-M4 Dashboard        ███░░░░░░░  30%   ← in progress, then MVP gate
+M4 Dashboard        ██████░░░░  60%   ← in progress, then MVP gate
 M5 Google sync      ░░░░░░░░░░   0%
 M6 Time-savers      ░░░░░░░░░░   0%
 M7 Hardening        ░░░░░░░░░░   0%
@@ -48,11 +48,11 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [x] Adapter: page detection and selectors in one file
 - [x] Breakage guard: missing selectors fall back to stock UGVLE, noted in the popup
 
-### 🚧 M4 · Dashboard and deadlines
+### 🚧 M4 · Dashboard and deadlines: [#5](https://github.com/YasiruLaki/moodle-plus-ucsc/pull/5)
 
 - [x] Deadline-first dashboard (due-soon timeline, course grid, search and filters)
-- [ ] Countdown chips on assignments and quizzes
-- [ ] Toolbar badge (items due in 48 h)
+- [x] Countdown chips on assignments and quizzes
+- [x] Toolbar badge (items due in 48 h)
 - [ ] Course organiser (pin, hide, colour)
 - [ ] Exam-safe mode inside Safe Exam Browser (quiz attempts already excluded)
 - [ ] **MVP gate:** budget met + one week of daily use → tag `v0.1.0`
