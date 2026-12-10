@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { browser } from '#imports';
 import { ORIGIN, isExamPage } from '@/src/adapter/ugvle';
 import { APP_NAME, APP_SHORT_NAME, DISCLAIMER } from '@/src/brand';
+import { degradedItem } from '@/src/breakage';
 import type { ContentMessage, PageState } from '@/src/messages';
 import { getSettings, updateSettings, type Settings } from '@/src/settings';
 import { ACCENTS, type Density, type ThemeMode } from '@/src/theme';
@@ -39,9 +40,11 @@ export function App() {
   const [tab, setTab] = useState<ActiveTab | null>(null);
   const [page, setPage] = useState<PageState | null>(null);
   const [needsReload, setNeedsReload] = useState(false);
+  const [degraded, setDegraded] = useState(false);
 
   useEffect(() => {
     void getSettings().then(setSettings);
+    void degradedItem.getValue().then((pages) => setDegraded(Object.keys(pages).length > 0));
     void getActiveTab().then(async (t) => {
       setTab(t);
       if (t) setPage(await send(t, { type: 'vle:get-state' }));
@@ -98,6 +101,13 @@ export function App() {
       </label>
 
       {tab && examSafe && <p class="note">Off on quiz attempts (exam-safe mode).</p>}
+
+      {page && page.missing.length > 0 && (
+        <p class="note warn">This page changed after a UGVLE update, so it is shown as original.</p>
+      )}
+      {degraded && !page?.missing.length && (
+        <p class="note warn">Some pages are in original mode after a UGVLE update.</p>
+      )}
 
       {tab && !examSafe && settings?.enabled && (
         <button class="button" type="button" disabled={!page} onClick={toggleOriginal}>

@@ -5,7 +5,7 @@ import { themeStylesheets } from './theme';
 
 type Registration = Browser.scripting.RegisteredContentScript;
 
-export const SCRIPT_IDS = ['vle-early', 'vle-main'] as const;
+export const SCRIPT_IDS = ['vle-early', 'vle-bridge', 'vle-main'] as const;
 
 /**
  * Builds the exact content scripts to register for the given settings. Decided in the
@@ -25,6 +25,13 @@ export function buildRegistrations(settings: Settings): Registration[] {
       css: themeStylesheets(settings),
       js: ['content-scripts/early.js'],
       runAt: 'document_start',
+    },
+    {
+      ...common,
+      id: 'vle-bridge',
+      js: ['content-scripts/bridge.js'],
+      runAt: 'document_idle',
+      world: 'MAIN',
     },
     {
       ...common,

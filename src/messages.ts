@@ -4,7 +4,12 @@ export type ContentMessage =
   | { type: 'vle:set-original'; original: boolean }
   | { type: 'vle:set-enabled'; enabled: boolean };
 
+import type { PageType } from './adapter/ugvle';
+
 export interface PageState {
+  page: PageType;
+  /** Selectors this page needed but did not find; non-empty means stock UGVLE is shown. */
+  missing: string[];
   /** True when the reskin is applied to this page. */
   active: boolean;
   /** True when the user chose "View original" for this page. */

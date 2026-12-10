@@ -197,3 +197,10 @@ h1 {
   background: var(--accent);
   color: var(--accent-fg);
 }
+
+.note.warn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #c25400 14%, transparent);
+  color: var(--fg);
+}
