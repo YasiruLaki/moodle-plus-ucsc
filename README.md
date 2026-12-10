@@ -1,11 +1,11 @@
-# UGVLE+
+# UCSC Virtual Learning Environment For Students (VLE)
 
 A Chrome and Edge extension (Manifest V3) that reskins UCSC's UGVLE and adds study features
 on top of it: a deadline-first dashboard, countdown badges, reminders and Google Calendar sync.
 
 Moodle stays the source of truth for courses, files, deadlines and grades. The extension runs
 only on `ugvle.ucsc.cmb.ac.lk`, uses your existing logged-in session, and never sees or stores
-a password.
+a password. The new look keeps the UCSC logo that UGVLE shows in its header.
 
 > Unofficial. Not affiliated with UCSC. Works with Moodle.
 
@@ -17,10 +17,45 @@ a password.
    the browser is idle.
 4. **Safe to fail**: if anything breaks, the original UGVLE page still works.
 
+## Development
+
+Requires Node 22 or later.
+
+```sh
+npm install
+npm run dev          # Chrome with hot reload
+npm run dev:edge     # Edge
+npm run build        # production build in .output/chrome-mv3
+npm run zip          # store-ready zip
+```
+
+To try a build by hand, open `chrome://extensions`, turn on Developer mode, choose
+**Load unpacked** and pick `.output/chrome-mv3`.
+
+| Script                                  | What it checks                                |
+| --------------------------------------- | --------------------------------------------- |
+| `npm run compile`                       | TypeScript (strict)                           |
+| `npm run lint` / `npm run format:check` | ESLint and Prettier                           |
+| `npm test`                              | Vitest + happy-dom against `fixtures/`        |
+| `npm run size`                          | size-limit performance budget (after a build) |
+
+## How it works
+
+| Part           | Runs                   | Job                                                 |
+| -------------- | ---------------------- | --------------------------------------------------- |
+| Early script   | `document_start`       | Adds one class to `<html>`; nothing else            |
+| Content script | After the DOM is ready | Page router; loads only the modules this page needs |
+| Service worker | On alarms and messages | Registers the content scripts the settings call for |
+| Popup          | When opened            | Kill switch, "View original" for the current page   |
+
+All UGVLE-specific URLs and selectors live in [`src/adapter/ugvle.ts`](src/adapter/ugvle.ts).
+The extension switches itself off on quiz attempts and inside Safe Exam Browser.
+
 ## Docs
 
 - [Extension plan (PDF)](docs/reference/ugvle-plus-extension-plan.pdf): the full design
 - [Roadmap and milestones](docs/ROADMAP.md)
+- [UGVLE recon findings](docs/recon.md)
 
 ## Contributing
 
