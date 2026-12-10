@@ -4,11 +4,19 @@ import shim from './moodle-shim.css?url';
 
 /** Fixture pages shown in the gallery, keyed by file name in fixtures/. */
 export const PAGES = {
+  login: 'Login',
+  home: 'Site home',
   dashboard: 'Dashboard',
+  mycourses: 'My courses',
   course: 'Course',
   assign: 'Assignment (not submitted)',
   'assign-submitted': 'Assignment (submitted)',
+  calendar: 'Calendar',
   'calendar-export': 'Calendar export',
+  messages: 'Messages',
+  forum: 'Forum',
+  grades: 'Grades',
+  profile: 'Profile',
 } as const;
 
 export type PageName = keyof typeof PAGES;
@@ -31,11 +39,11 @@ export async function renderPage(state: PreviewState): Promise<string> {
     .map((href) => `<link rel="stylesheet" href="${href}">`)
     .join('');
   // Pages with extension UI get the same module the content script mounts.
-  const demo = state.page === 'dashboard' ? 'dashboard-demo' : 'chips-demo';
+  const demo = { dashboard: 'dashboard-demo', course: 'chips-demo', assign: 'chips-demo' }[
+    state.page as string
+  ];
   const script =
-    !state.original && state.page !== 'calendar-export'
-      ? `<script type="module" src="/preview/${demo}.ts"></script>`
-      : '';
+    !state.original && demo ? `<script type="module" src="/preview/${demo}.ts"></script>` : '';
   return html
     .replace('<html', state.original ? '<html' : '<html data-preview class="vle-on"')
     .replace('</head>', `${links}</head>`)

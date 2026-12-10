@@ -70,3 +70,65 @@ li.activity {
 .generaltable th {
   width: 30%;
 }
+
+body.pagelayout-login {
+  padding-top: 0;
+}
+
+.calendarmonth {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.calendarmonth td {
+  height: 90px;
+  border: 1px solid #dee2e6;
+  vertical-align: top;
+}
+
+.calendarmonth ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+}
+
+.secondary-navigation {
+  margin-bottom: 16px;
+}
+
+#usernavigation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-container {
+  position: absolute;
+  margin: -18px 0 0 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ca3120;
+  color: #fff;
+  font-size: 10px;
+}
+
+.userinitials {
+  display: inline-grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #fff;
+  color: #065b7a;
+  font-weight: 700;
+}
+
+.profile_tree {
+  column-count: 2;
+}
