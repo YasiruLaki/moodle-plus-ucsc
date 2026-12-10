@@ -12,8 +12,14 @@ describe('buildRegistrations', () => {
     const regs = buildRegistrations(DEFAULT_SETTINGS);
     expect(regs.map((r) => [r.id, r.runAt])).toEqual([
       ['vle-early', 'document_start'],
+      ['vle-bridge', 'document_idle'],
       ['vle-main', 'document_idle'],
     ]);
+  });
+
+  it('runs only the bridge in the page world', () => {
+    const regs = buildRegistrations(DEFAULT_SETTINGS);
+    expect(regs.filter((r) => r.world === 'MAIN').map((r) => r.id)).toEqual(['vle-bridge']);
   });
 
   it('keeps every script off quiz attempts', () => {

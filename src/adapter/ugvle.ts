@@ -25,3 +25,71 @@ const EXAM_PATHS = /^\/mod\/quiz\/(startattempt|attempt|summary|processattempt)\
 export function isExamPage(url: URL, userAgent: string): boolean {
   return EXAM_PATHS.test(url.pathname) || /\bSEB\b/.test(userAgent);
 }
+
+export const AJAX_PATH = '/lib/ajax/service.php';
+
+export type PageType =
+  | 'dashboard'
+  | 'mycourses'
+  | 'course'
+  | 'assign'
+  | 'quiz'
+  | 'forum'
+  | 'calendar'
+  | 'grades'
+  | 'other';
+
+/** Identifies the page from Moodle's body id and layout class (Dashboard and My courses share an id). */
+export function detectPage(body: HTMLElement): PageType {
+  const id = body.id;
+  if (id === 'page-my-index') {
+    return body.classList.contains('pagelayout-mycourses') ? 'mycourses' : 'dashboard';
+  }
+  if (id.startsWith('page-course-view-')) return 'course';
+  if (id.startsWith('page-mod-assign-')) return 'assign';
+  if (id.startsWith('page-mod-quiz-')) return 'quiz';
+  if (id.startsWith('page-mod-forum-')) return 'forum';
+  if (id.startsWith('page-calendar-')) return 'calendar';
+  if (id.startsWith('page-grade-report-')) return 'grades';
+  return 'other';
+}
+
+/** Selectors the extension relies on, per page. */
+export const SELECTORS = {
+  regionMain: '#region-main',
+  pageHeader: '#page-header',
+  dashboardBlocks: '#block-region-content',
+  timelineBlock: 'section[data-block="timeline"]',
+  courseSections: 'li.course-section[data-for="section"]',
+  activity: 'li.activity[data-for="cmitem"]',
+  activityLink: 'a.aalink',
+  activityName: '.instancename',
+  activityDates: '[data-region="activity-dates"]',
+  submissionStatus: '.submissionstatustable',
+  sesskeyInput: 'input[name="sesskey"]',
+  logoutLink: 'a[href*="/login/logout.php?sesskey="]',
+} as const;
+
+/**
+ * What each restyled page needs. If any are missing (for example after a Moodle update), the
+ * page falls back to stock UGVLE instead of showing a half-broken layout.
+ */
+export const REQUIRED: Partial<Record<PageType, (keyof typeof SELECTORS)[]>> = {
+  dashboard: ['regionMain', 'dashboardBlocks'],
+  course: ['regionMain', 'courseSections'],
+  assign: ['regionMain', 'activityDates'],
+};
+
+export function missingSelectors(doc: Document, page: PageType): string[] {
+  return (REQUIRED[page] ?? [])
+    .map((key) => SELECTORS[key])
+    .filter((selector) => !doc.querySelector(selector));
+}
+
+/** Fallback when the main-world bridge is unavailable: Moodle repeats the sesskey in the DOM. */
+export function findSesskeyInDom(doc: Document): string | null {
+  const input = doc.querySelector<HTMLInputElement>(SELECTORS.sesskeyInput);
+  if (input?.value) return input.value;
+  const href = doc.querySelector<HTMLAnchorElement>(SELECTORS.logoutLink)?.href;
+  return href ? new URL(href).searchParams.get('sesskey') : null;
+}

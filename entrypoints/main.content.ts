@@ -1,5 +1,12 @@
 import { browser, defineContentScript } from '#imports';
-import { EXAM_EXCLUDES, MATCHES, isExamPage } from '@/src/adapter/ugvle';
+import {
+  EXAM_EXCLUDES,
+  MATCHES,
+  detectPage,
+  isExamPage,
+  missingSelectors,
+} from '@/src/adapter/ugvle';
+import { reportPageHealth } from '@/src/breakage';
 import type { ContentMessage, PageState } from '@/src/messages';
 import {
   ACTIVE_CLASS,
@@ -17,9 +24,18 @@ export default defineContentScript({
   main() {
     const url = new URL(location.href);
     const examSafe = isExamPage(url, navigator.userAgent);
+    const page = detectPage(document.body);
     let enabled = true;
 
+    // Breakage guard: if Moodle changed and selectors are missing, show stock UGVLE.
+    const missing = missingSelectors(document, page);
+    if (missing.length) applyActive(false);
+    void reportPageHealth(page, missing);
+    const canApply = () => enabled && !examSafe && missing.length === 0;
+
     const state = (): PageState => ({
+      page,
+      missing,
       active: document.documentElement.classList.contains(ACTIVE_CLASS),
       original: isOriginalRequested(url),
       examSafe,
@@ -32,11 +48,11 @@ export default defineContentScript({
             break;
           case 'vle:set-original':
             setOriginalRequested(url, message.original);
-            applyActive(enabled && !examSafe && !message.original);
+            applyActive(canApply() && !message.original);
             break;
           case 'vle:set-enabled':
             enabled = message.enabled;
-            applyActive(enabled && !examSafe && !isOriginalRequested(url));
+            applyActive(canApply() && !isOriginalRequested(url));
             break;
         }
         sendResponse(state());

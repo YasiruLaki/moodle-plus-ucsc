@@ -66,6 +66,7 @@ The extension switches itself off on quiz attempts and inside Safe Exam Browser.
 ## Docs
 
 - [Extension plan (PDF)](docs/reference/ugvle-plus-extension-plan.pdf): the full design
+- [Progress](PROGRESS.md): where development stands
 - [Roadmap and milestones](docs/ROADMAP.md)
 - [UGVLE recon findings](docs/recon.md)
 
