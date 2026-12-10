@@ -1,6 +1,7 @@
 import type { Browser } from '#imports';
 import { EXAM_EXCLUDES, MATCHES } from './adapter/ugvle';
 import type { Settings } from './settings';
+import { themeStylesheets } from './theme';
 
 type Registration = Browser.scripting.RegisteredContentScript;
 
@@ -21,6 +22,7 @@ export function buildRegistrations(settings: Settings): Registration[] {
     {
       ...common,
       id: 'vle-early',
+      css: themeStylesheets(settings),
       js: ['content-scripts/early.js'],
       runAt: 'document_start',
     },

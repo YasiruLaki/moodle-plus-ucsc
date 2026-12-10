@@ -1,12 +1,14 @@
 import { storage } from '#imports';
+import { DEFAULT_THEME, type ThemeSettings } from './theme';
 
-export interface Settings {
+export interface Settings extends ThemeSettings {
   /** Global kill switch. When false, nothing is registered and every page is stock UGVLE. */
   enabled: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
+  ...DEFAULT_THEME,
 };
 
 export const settingsItem = storage.defineItem<Settings>('local:settings', {
