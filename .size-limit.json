@@ -9,9 +9,9 @@
     "gzip": true
   },
   {
-    "name": "Early script (document_start)",
+    "name": "Early script (document_start, includes the sidebar)",
     "path": ".output/chrome-mv3/content-scripts/early.js",
-    "limit": "3 KB",
+    "limit": "6 KB",
     "gzip": true
   },
   {
