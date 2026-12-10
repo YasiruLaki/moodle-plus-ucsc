@@ -42,8 +42,12 @@ export async function renderPage(state: PreviewState): Promise<string> {
   const demo = { dashboard: 'dashboard-demo', course: 'chips-demo', assign: 'chips-demo' }[
     state.page as string
   ];
-  const script =
-    !state.original && demo ? `<script type="module" src="/preview/${demo}.ts"></script>` : '';
+  const scripts = state.original
+    ? []
+    : ['shell-demo', ...(demo ? [demo] : [])].map(
+        (name) => `<script type="module" src="/preview/${name}.ts"></script>`,
+      );
+  const script = scripts.join('');
   return html
     .replace('<html', state.original ? '<html' : '<html data-preview class="vle-on"')
     .replace('</head>', `${links}</head>`)
