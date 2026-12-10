@@ -1,8 +1,9 @@
 import type { Course, Deadline } from '../../moodle/types';
 import { DAY } from '../deadlines/urgency';
+import type { CoursePrefs } from '../organiser/prefs-model';
 
 export type DeadlineRange = 'week' | 'month' | 'all';
-export type CourseFilter = 'inprogress' | 'starred' | 'all';
+export type CourseFilter = 'inprogress' | 'starred' | 'all' | 'hidden';
 
 const RANGE_MS: Record<DeadlineRange, number> = { week: 7 * DAY, month: 30 * DAY, all: Infinity };
 
@@ -30,15 +31,23 @@ export function isInProgress(course: Course, now: number): boolean {
   return started && notEnded;
 }
 
-/** Courses to show: starred first, hidden ones only under "All". */
+/** Courses to show: starred first; courses hidden here appear only under "Hidden" or in search. */
 export function visibleCourses(
   courses: Course[],
-  { query, filter, now }: { query: string; filter: CourseFilter; now: number },
+  {
+    query,
+    filter,
+    now,
+    prefs = {},
+  }: { query: string; filter: CourseFilter; now: number; prefs?: CoursePrefs },
 ): Course[] {
   const q = query.trim().toLowerCase();
   return courses
     .filter((c) => {
+      const hiddenHere = prefs[c.id]?.hidden === true;
       if (q) return matches(q, c.fullname, c.shortname);
+      if (filter === 'hidden') return hiddenHere;
+      if (hiddenHere) return false;
       if (filter === 'starred') return c.isfavourite;
       if (filter === 'inprogress') return !c.hidden && isInProgress(c, now);
       return true;

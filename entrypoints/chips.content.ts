@@ -1,5 +1,11 @@
 import { defineContentScript } from '#imports';
-import { CHIP_MATCHES, EXAM_EXCLUDES, currentUserId, detectPage } from '@/src/adapter/ugvle';
+import {
+  CHIP_MATCHES,
+  EXAM_EXCLUDES,
+  currentUserId,
+  detectPage,
+  isExamPage,
+} from '@/src/adapter/ugvle';
 import { FRESH_FOR_MS } from '@/src/cache/swr';
 import { mountCourseStats } from '@/src/features/course/stats';
 import { annotateActivity, annotateCourse } from '@/src/features/deadlines/chips';
@@ -18,6 +24,7 @@ export default defineContentScript({
   registration: 'runtime',
   async main() {
     if (!document.documentElement.classList.contains(ACTIVE_CLASS)) return;
+    if (isExamPage(new URL(location.href), navigator.userAgent)) return;
     const page = detectPage(document.body);
     if (page === 'course') mountCourseStats(document);
     const annotate = (items: Deadline[]) =>

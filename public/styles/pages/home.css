@@ -1,8 +1,195 @@
-/* Site home: course and category lists become cards; news posts read as cards. */
+/*
+ * Site home. The welcome section becomes a soft gradient hero, files become coloured tiles,
+ * course categories become tiles, and news posts become cards. Text items (the welcome
+ * message) always span the full width so their nested indents never get squeezed.
+ */
+html.vle-on body#page-site-index [role='main'] > .course-content {
+  margin-bottom: var(--vle-space);
+}
+
+html.vle-on body#page-site-index .sitetopic li.course-section {
+  margin: 0;
+  padding: calc(var(--vle-space) * 1.4);
+  border: 1px solid color-mix(in srgb, var(--vle-accent) 18%, var(--vle-line));
+  border-radius: calc(var(--vle-radius) + 6px);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--vle-accent) 16%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      color-mix(in srgb, var(--vle-brand) 12%, transparent),
+      transparent 40%
+    ),
+    var(--vle-surface);
+  box-shadow: var(--vle-shadow-lg);
+  list-style: none;
+}
+
+html.vle-on body#page-site-index .sitetopic .course-section-header:empty {
+  display: none;
+}
+
+html.vle-on body#page-site-index .sitetopic .summarytext,
+html.vle-on body#page-site-index .sitetopic .summary {
+  color: var(--vle-fg);
+}
+
+/* Files and links: a responsive grid of tiles; everything else spans the row */
+html.vle-on body#page-site-index .sitetopic ul.section {
+  /* !important: the list carries Bootstrap's d-block */
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--vle-gap);
+  margin: var(--vle-space) 0 0 !important;
+  padding: 0 !important;
+}
+
+html.vle-on body#page-site-index .sitetopic ul.section > li.activity {
+  margin: 0;
+  list-style: none;
+}
+
+html.vle-on
+  body#page-site-index
+  .sitetopic
+  ul.section
+  > li.activity:not(.modtype_resource):not(.modtype_url):not(.modtype_folder):not(
+    .modtype_page
+  ):not(.modtype_forum) {
+  grid-column: 1 / -1;
+}
+
+html.vle-on body#page-site-index li.activity.modtype_label .activity-item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.vle-on body#page-site-index li.activity:not(.modtype_label) .activity-item {
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+html.vle-on body#page-site-index li.activity:not(.modtype_label) .activity-item:hover {
+  border-color: color-mix(in srgb, var(--vle-accent) 45%, var(--vle-line));
+  box-shadow: var(--vle-shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Icon beside the name, whatever wrappers Moodle adds around them */
+html.vle-on body#page-site-index li.activity:not(.modtype_label) .activity-item,
+html.vle-on body#page-site-index li.activity .activity-basis,
+html.vle-on body#page-site-index li.activity .activity-instance,
+html.vle-on body#page-site-index li.activity .media {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+html.vle-on body#page-site-index li.activity .activity-basis,
+html.vle-on body#page-site-index li.activity .activity-instance {
+  flex: 1;
+  min-width: 0;
+}
+
+html.vle-on body#page-site-index li.activity .activityiconcontainer {
+  flex: none;
+}
+
+html.vle-on body#page-site-index li.activity .activityname a,
+html.vle-on body#page-site-index li.activity .instancename {
+  color: var(--vle-fg);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* Course categories: top level as a card, years and groups as tiles */
+html.vle-on body#page-site-index #frontpage-category-combo > h2,
+html.vle-on body#page-site-index #frontpage-category-names > h2,
+html.vle-on body#page-site-index #site-news-forum > h2 {
+  margin: calc(var(--vle-space) * 1.6) 0 var(--vle-gap);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+html.vle-on body#page-site-index .course_category_tree .category {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+html.vle-on body#page-site-index .course_category_tree > .content > .subcategories > .category {
+  margin-bottom: var(--vle-gap);
+  padding: 6px;
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body#page-site-index .course_category_tree .category > .info {
+  margin: 0;
+}
+
+html.vle-on body#page-site-index .course_category_tree .categoryname {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--vle-radius-sm);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+html.vle-on body#page-site-index .course_category_tree .categoryname a {
+  color: var(--vle-fg);
+  text-decoration: none;
+}
+
+html.vle-on body#page-site-index .course_category_tree .categoryname:hover {
+  background: var(--vle-accent-soft);
+}
+
+html.vle-on body#page-site-index .course_category_tree .categoryname:hover a {
+  color: var(--vle-accent-text);
+}
+
+html.vle-on body#page-site-index .course_category_tree .category .subcategories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  padding: 4px 6px 8px;
+}
+
+html.vle-on body#page-site-index .course_category_tree .category .subcategories .category {
+  border-radius: var(--vle-radius-sm);
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body#page-site-index .course_category_tree .category .subcategories .categoryname {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Courses listed on the front page */
 html.vle-on body#page-site-index .coursebox {
   margin-bottom: var(--vle-gap);
   padding: var(--vle-space);
   border: 1px solid var(--vle-line);
+  border-left: 4px solid var(--vle-accent);
   border-radius: var(--vle-radius);
   background: var(--vle-surface);
   box-shadow: var(--vle-shadow);
@@ -14,34 +201,11 @@ html.vle-on body#page-site-index .coursebox .coursename a {
   font-weight: 650;
 }
 
-html.vle-on body#page-site-index .course_category_tree .category {
-  margin-bottom: 6px;
-  border: 1px solid var(--vle-line);
-  border-radius: var(--vle-radius-sm);
-  background: var(--vle-surface);
-}
-
-html.vle-on body#page-site-index .course_category_tree .categoryname {
-  padding: 10px 14px;
-  font-weight: 600;
-}
-
-html.vle-on body#page-site-index .course_category_tree .categoryname:hover {
-  background: var(--vle-surface-2);
-}
-
+/* Site news */
 html.vle-on body#page-site-index .forumpost {
+  padding: var(--vle-space) !important;
   border-color: var(--vle-line) !important;
   border-radius: var(--vle-radius);
   background: var(--vle-surface);
   box-shadow: var(--vle-shadow);
-}
-
-html.vle-on body#page-site-index .activity-item {
-  padding: 10px 12px;
-  border-radius: var(--vle-radius-sm);
-}
-
-html.vle-on body#page-site-index .activity-item:hover {
-  background: var(--vle-surface-2);
 }

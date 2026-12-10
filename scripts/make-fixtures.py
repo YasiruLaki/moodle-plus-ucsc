@@ -25,7 +25,7 @@ NAVBAR = f"""<nav class="navbar fixed-top navbar-dark bg-white navbar-expand" ar
       <div class="popover-region collapsed" data-region="popover-region-messages">
         <a class="nav-link popover-region-toggle icon-no-margin" href="#" role="button" aria-label="Messages">&#9993;</a>
       </div>
-      <div class="usermenu" data-region="usermenu"><span class="userinitials size-35">SS</span></div>
+      <div class="usermenu" data-region="usermenu"><a class="dropdown-toggle" href="#" id="user-menu-toggle"><span class="userinitials size-35">IS</span></a></div>
     </div>
   </nav>"""
 
@@ -100,18 +100,41 @@ page("login", "page-login-index", "format-site path-login pagelayout-login", "Lo
   <p class="login-instructions">Cookies must be enabled in your browser.</p>
 </div></div>""", layout_wrap=False)
 
-page("home", "page-site-index", "format-site path-site pagelayout-frontpage", "UGVLE", """
-<div class="course-content"><div class="sitetopic"><ul class="section img-text"><li class="activity activity-wrapper resource modtype_resource"><div class="activity-item"><div class="activityname"><a class="aalink" href="#"><span class="instancename">Student handbook 2026</span></a></div></div></li></ul></div></div>
-<div id="frontpage-available-course-list"><h2>Available courses</h2>
-  <div class="courses frontpage-course-list-all">
-    <div class="coursebox clearfix"><div class="info"><h3 class="coursename"><a class="aalink" href="#">SCS2201 Data Structures and Algorithms III</a></h3></div><div class="content"><div class="summary">Algorithms for graphs, strings and advanced data structures.</div></div></div>
-    <div class="coursebox clearfix"><div class="info"><h3 class="coursename"><a class="aalink" href="#">SCS2203 Software Engineering II</a></h3></div><div class="content"><div class="summary">Requirements, design and testing in team projects.</div></div></div>
-  </div>
-</div>
+page("home", "page-site-index", "format-site path-site pagelayout-frontpage", "UCSC undergraduate Virtual Learning Environment", """
+<div class="course-content"><div class="sitetopic"><ul class="topics frontpage">
+  <li id="section-1" class="section course-section main clearfix">
+    <div class="course-section-header d-flex"></div>
+    <div class="content" id="coursecontentcollapse1">
+      <div class="my-3"><div class="summarytext"><div class="no-overflow">
+        <p style="text-align:center"><strong>University of Colombo School of Computing</strong></p>
+        <p style="text-align:center"><strong>Welcome to the Virtual Learning Environment for the UCSC Students 2026/2027</strong></p>
+        <div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><div class="editor-indent"><p style="text-align:right"><a href="#"><em><strong>UGVLE 2024</strong></em></a><br><a href="#"><em><strong>UGVLE 2025</strong></em></a></p></div></div></div></div></div></div></div></div></div></div></div></div>
+      </div></div></div>
+      <ul class="section m-0 p-0 img-text d-block" data-for="cmlist">
+        <li class="activity activity-wrapper resource modtype_resource" id="module-901" data-for="cmitem" data-id="901"><div class="activity-item"><div class="activityiconcontainer content"><img class="activityicon" src="/fixtures/icons/f/pdf.svg" alt=""></div><div class="activityname"><a class="aalink" href="https://ugvle.ucsc.cmb.ac.lk/mod/resource/view.php?id=901"><span class="instancename">Undergraduate Academic Calendar<span class="accesshide"> File</span></span></a></div></div></li>
+        <li class="activity activity-wrapper resource modtype_resource" id="module-902" data-for="cmitem" data-id="902"><div class="activity-item"><div class="activityiconcontainer content"><img class="activityicon" src="/fixtures/icons/f/pdf.svg" alt=""></div><div class="activityname"><a class="aalink" href="https://ugvle.ucsc.cmb.ac.lk/mod/resource/view.php?id=902"><span class="instancename">Undergraduate Lecture Time Table - Second Semester 2026<span class="accesshide"> File</span></span></a></div></div></li>
+        <li class="activity activity-wrapper resource modtype_resource" id="module-903" data-for="cmitem" data-id="903"><div class="activity-item"><div class="activityiconcontainer content"><img class="activityicon" src="/fixtures/icons/f/pdf.svg" alt=""></div><div class="activityname"><a class="aalink" href="https://ugvle.ucsc.cmb.ac.lk/mod/resource/view.php?id=903"><span class="instancename">Undergraduate Examinations - Semester 1 Final Timetable<span class="accesshide"> File</span></span></a></div></div></li>
+      </ul>
+    </div>
+  </li>
+</ul></div></div>
+<div id="frontpage-category-combo"><h2>Course categories</h2>
 <div class="course_category_tree clearfix"><div class="content"><div class="subcategories">
-  <div class="category with_children loaded"><div class="info"><h3 class="categoryname aabtn"><a href="#">Bachelor of Science in Computer Science</a></h3></div></div>
-  <div class="category with_children notloaded"><div class="info"><h3 class="categoryname aabtn"><a href="#">Bachelor of Science in Information Systems</a></h3></div></div>
-</div></div></div>""", nav="home")
+  <div class="category with_children loaded"><div class="info"><h3 class="categoryname aabtn"><a href="#">SCS/IS/FoSC Combined</a></h3></div>
+    <div class="content"><div class="subcategories">
+      <div class="category with_children collapsed"><div class="info"><h3 class="categoryname aabtn"><a href="#">Year 2</a></h3></div></div>
+      <div class="category with_children collapsed"><div class="info"><h3 class="categoryname aabtn"><a href="#">Year 3</a></h3></div></div>
+      <div class="category with_children collapsed"><div class="info"><h3 class="categoryname aabtn"><a href="#">Year 4</a></h3></div></div>
+    </div></div>
+  </div>
+  <div class="category with_children loaded"><div class="info"><h3 class="categoryname aabtn"><a href="#">PDC</a></h3></div>
+    <div class="content"><div class="subcategories">
+      <div class="category collapsed"><div class="info"><h3 class="categoryname aabtn"><a href="#">PDC Year 01</a></h3></div></div>
+      <div class="category collapsed"><div class="info"><h3 class="categoryname aabtn"><a href="#">PDC Year 02</a></h3></div></div>
+      <div class="category collapsed"><div class="info"><h3 class="categoryname aabtn"><a href="#">PDC Year 03 - Industry Readiness</a></h3></div></div>
+    </div></div>
+  </div>
+</div></div></div></div>""", nav="home")
 
 page("mycourses", "page-my-index", "limitedwidth format-site path-my pagelayout-mycourses", "My courses", """
 <section class="block_myoverview block card mb-3" data-block="myoverview"><div class="card-body p-3"><div class="card-text content mt-3"><div id="block-myoverview" class="block-myoverview block-cards" data-region="myoverview">
