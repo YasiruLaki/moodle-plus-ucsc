@@ -6,7 +6,7 @@
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type Density = 'comfortable' | 'compact';
-export const ACCENTS = ['ugvle', 'blue', 'teal', 'purple', 'orange', 'rose'] as const;
+export const ACCENTS = ['blue', 'ugvle', 'teal', 'purple', 'orange', 'rose'] as const;
 export type Accent = (typeof ACCENTS)[number];
 
 export interface ThemeSettings {
@@ -18,7 +18,7 @@ export interface ThemeSettings {
 export const DEFAULT_THEME: ThemeSettings = {
   theme: 'system',
   density: 'comfortable',
-  accent: 'ugvle',
+  accent: 'blue',
 };
 
 /** One stylesheet per page type, each scoped to its page in CSS. */
@@ -38,8 +38,8 @@ export const PAGE_STYLESHEETS = [
 
 export function themeStylesheets(settings: ThemeSettings): string[] {
   const css = ['styles/tokens.css'];
-  // The UGVLE teal lives in tokens.css; other accents are one small override file each.
-  if (settings.accent !== 'ugvle') css.push(`styles/accent-${settings.accent}.css`);
+  // Blue lives in tokens.css; other accents are one small override file each.
+  if (settings.accent !== 'blue') css.push(`styles/accent-${settings.accent}.css`);
   if (settings.theme === 'dark') css.push('styles/dark.css');
   if (settings.theme === 'system') css.push('styles/dark-system.css');
   if (settings.density === 'compact') css.push('styles/compact.css');

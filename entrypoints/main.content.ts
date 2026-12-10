@@ -12,6 +12,7 @@ import { COURSES_FRESH_MS, coursesItem, saveCourses } from '@/src/features/cours
 import { fetchCourses } from '@/src/moodle/api';
 import { requestBridgeInfo } from '@/src/moodle/bridge';
 import { createMoodleClient } from '@/src/moodle/client';
+import { mountNavSearch } from '@/src/ui/navsearch';
 import { SIDEBAR_ID, fillSidebarCourses } from '@/src/ui/sidebar';
 import type { ContentMessage, PageState } from '@/src/messages';
 import {
@@ -30,6 +31,7 @@ export default defineContentScript({
   main() {
     const url = new URL(location.href);
     void fillCourses(url);
+    if (document.documentElement.classList.contains(ACTIVE_CLASS)) mountNavSearch(document);
     const examSafe = isExamPage(url, navigator.userAgent);
     const page = detectPage(document.body);
     let enabled = true;

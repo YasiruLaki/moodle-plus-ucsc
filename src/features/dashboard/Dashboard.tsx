@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { ORIGIN } from '../../adapter/ugvle';
 import type { DashboardData } from '../../moodle/api';
 import type { Course, Deadline } from '../../moodle/types';
-import { countdown, formatDue, urgencyOf } from '../deadlines/urgency';
+import { DISPLAY_TIME_ZONE, countdown, formatDue, urgencyOf } from '../deadlines/urgency';
 import { visibleCourses, visibleDeadlines, type CourseFilter, type DeadlineRange } from './model';
 
 export type LoadState =
@@ -9,15 +10,21 @@ export type LoadState =
   | { status: 'ready'; data: DashboardData; savedAt: number; refreshing: boolean; error?: string }
   | { status: 'error'; error: string };
 
+export interface DashboardUser {
+  name: string;
+  initials: string;
+}
+
 export interface DashboardProps {
   state: LoadState;
   now: number;
+  user?: DashboardUser | null;
   onRefresh?: () => void;
 }
 
 const RANGES: [DeadlineRange, string][] = [
-  ['week', 'Next 7 days'],
-  ['month', 'Next 30 days'],
+  ['week', 'This week'],
+  ['month', '30 days'],
   ['all', 'All'],
 ];
 
@@ -27,7 +34,18 @@ const COURSE_FILTERS: [CourseFilter, string][] = [
   ['all', 'All'],
 ];
 
-export function Dashboard({ state, now, onRefresh }: DashboardProps) {
+function greeting(now: number): string {
+  const hour = Number(
+    new Intl.DateTimeFormat('en-GB', {
+      hour: 'numeric',
+      hour12: false,
+      timeZone: DISPLAY_TIME_ZONE,
+    }).format(now),
+  );
+  return hour < 12 ? 'Good morning,' : hour < 17 ? 'Good afternoon,' : 'Good evening,';
+}
+
+export function Dashboard({ state, now, user, onRefresh }: DashboardProps) {
   const [query, setQuery] = useState('');
   const [range, setRange] = useState<DeadlineRange>('week');
   const [filter, setFilter] = useState<CourseFilter>('inprogress');
@@ -59,6 +77,14 @@ export function Dashboard({ state, now, onRefresh }: DashboardProps) {
 
   return (
     <div class="dash">
+      <header class="hello">
+        <div>
+          <p class="hello-small">{greeting(now)}</p>
+          <h2 class="hello-name">{user?.name ?? 'Welcome back'}</h2>
+        </div>
+        <Status state={state} now={now} onRefresh={onRefresh} />
+      </header>
+
       <label class="search">
         <SearchIcon />
         <input
@@ -72,43 +98,48 @@ export function Dashboard({ state, now, onRefresh }: DashboardProps) {
         <kbd aria-hidden="true">/</kbd>
       </label>
 
-      <section class="panel" aria-labelledby="vle-due">
-        <header class="panel-head">
-          <h2 id="vle-due">Due soon {data && <span class="count">{deadlines.length}</span>}</h2>
-          {!query && <Chips value={range} options={RANGES} onChange={setRange} label="Range" />}
-          <Status state={state} now={now} onRefresh={onRefresh} />
+      <section aria-labelledby="vle-due">
+        <header class="section-head">
+          <h3 id="vle-due">Due soon {data && <span class="count">{deadlines.length}</span>}</h3>
+          <a class="view-all" href={`${ORIGIN}/calendar/view.php?view=upcoming`}>
+            View all
+          </a>
         </header>
-        {state.status === 'loading' && <Skeleton rows={3} />}
+        {!query && <Chips value={range} options={RANGES} onChange={setRange} label="Range" />}
+        {state.status === 'loading' && <Skeleton kind="rail" />}
         {state.status === 'error' && <p class="empty">{state.error}</p>}
         {data &&
           (deadlines.length ? (
-            <ol class="deadlines">
+            <ol class="rail">
               {deadlines.map((d) => (
-                <DeadlineRow key={d.id} deadline={d} now={now} />
+                <DeadlineCard key={d.id} deadline={d} now={now} />
               ))}
             </ol>
           ) : (
             <p class="empty">
-              {query
-                ? 'No deadlines match your search.'
-                : `Nothing due in the ${RANGES.find(([r]) => r === range)![1].toLowerCase()}.`}
+              {query ? 'No deadlines match your search.' : 'Nothing due. Enjoy the break.'}
             </p>
           ))}
       </section>
 
-      <section class="panel" aria-labelledby="vle-courses">
-        <header class="panel-head">
-          <h2 id="vle-courses">My courses {data && <span class="count">{courses.length}</span>}</h2>
-          {!query && (
-            <Chips value={filter} options={COURSE_FILTERS} onChange={setFilter} label="Courses" />
-          )}
+      <section aria-labelledby="vle-courses">
+        <header class="section-head">
+          <h3 id="vle-courses">
+            Ongoing courses {data && <span class="count">{courses.length}</span>}
+          </h3>
+          <a class="view-all" href={`${ORIGIN}/my/courses.php`}>
+            View all
+          </a>
         </header>
-        {state.status === 'loading' && <Skeleton rows={2} grid />}
+        {!query && (
+          <Chips value={filter} options={COURSE_FILTERS} onChange={setFilter} label="Courses" />
+        )}
+        {state.status === 'loading' && <Skeleton kind="list" />}
         {data &&
           (courses.length ? (
-            <ul class="courses">
+            <ul class="ongoing">
               {courses.map((c) => (
-                <CourseCard key={c.id} course={c} />
+                <CourseRow key={c.id} course={c} />
               ))}
             </ul>
           ) : (
@@ -119,47 +150,54 @@ export function Dashboard({ state, now, onRefresh }: DashboardProps) {
   );
 }
 
-function DeadlineRow({ deadline: d, now }: { deadline: Deadline; now: number }) {
+const TINT: Record<string, string> = {
+  overdue: 'rose',
+  red: 'rose',
+  amber: 'peach',
+  soon: 'lavender',
+  later: 'mint',
+};
+
+function DeadlineCard({ deadline: d, now }: { deadline: Deadline; now: number }) {
   const due = d.timesort * 1000;
   const urgency = d.overdue ? 'overdue' : urgencyOf(due, now);
   return (
-    <li class={`deadline u-${urgency}`}>
-      <span class={`chip u-${urgency}`}>{countdown(due, now)}</span>
-      <div class="deadline-main">
-        <a class="deadline-name" href={d.url}>
-          {d.activityname}
-        </a>
-        <span class="meta">
-          <span class="tag">{d.course.shortname}</span>
-          <time dateTime={new Date(due).toISOString()}>{formatDue(due)}</time>
-        </span>
+    <li class={`due-card tint-${TINT[urgency]}`}>
+      <div class="due-top">
+        <span class={`chip u-${urgency}`}>{countdown(due, now)}</span>
+        <span class="tag">{d.course.shortname}</span>
       </div>
-      {d.actionable && d.actionName && (
-        <a class="action" href={d.url}>
-          {d.actionName}
-        </a>
-      )}
+      <a class="due-name" href={d.url}>
+        {d.activityname}
+      </a>
+      <time class="due-time" dateTime={new Date(due).toISOString()}>
+        {formatDue(due)}
+      </time>
+      <a class="due-action" href={d.url}>
+        {d.actionable && d.actionName ? d.actionName : 'Open'}
+      </a>
     </li>
   );
 }
 
-function CourseCard({ course: c }: { course: Course }) {
+function CourseRow({ course: c }: { course: Course }) {
   const progress = c.progress === null ? null : Math.round(c.progress);
   return (
-    <li class="course">
-      <a class="course-link" href={c.viewurl}>
+    <li>
+      <a class="course-row" href={c.viewurl}>
         <span
-          class="course-cover"
+          class="thumb"
           style={c.courseimage ? { backgroundImage: `url("${c.courseimage}")` } : undefined}
         />
-        <span class="course-body">
-          <span class="meta">
+        <span class="course-main">
+          <span class="course-top">
             <span class="tag">{c.shortname}</span>
             {c.isfavourite && (
               <span class="star" aria-label="Starred">
                 ★
               </span>
             )}
+            <span class="continue">Continue ›</span>
           </span>
           <span class="course-name">{c.fullname}</span>
           {progress !== null && (
@@ -170,7 +208,6 @@ function CourseCard({ course: c }: { course: Course }) {
               <span class="pct">{progress}%</span>
             </span>
           )}
-          <span class="continue">Continue ›</span>
         </span>
       </a>
     </li>
@@ -200,7 +237,7 @@ function Chips<T extends string>(props: {
   );
 }
 
-function Status({ state, now, onRefresh }: DashboardProps) {
+function Status({ state, now, onRefresh }: Omit<DashboardProps, 'user'>) {
   if (state.status !== 'ready') return null;
   const minutes = Math.round((now - state.savedAt) / 60_000);
   const label = state.refreshing
@@ -228,10 +265,10 @@ function Status({ state, now, onRefresh }: DashboardProps) {
   );
 }
 
-function Skeleton({ rows, grid }: { rows: number; grid?: boolean }) {
+function Skeleton({ kind }: { kind: 'rail' | 'list' }) {
   return (
-    <div class={grid ? 'skeleton grid' : 'skeleton'} aria-hidden="true">
-      {Array.from({ length: rows }, (_, i) => (
+    <div class={`skeleton ${kind}`} aria-hidden="true">
+      {Array.from({ length: 3 }, (_, i) => (
         <span key={i} />
       ))}
     </div>

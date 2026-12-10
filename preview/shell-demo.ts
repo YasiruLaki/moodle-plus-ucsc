@@ -3,6 +3,7 @@ import { mountCourseStats } from '@/src/features/course/stats';
 import { toSidebarCourses } from '@/src/features/courses/sidebar-courses';
 import { sampleDashboard } from '@/src/features/dashboard/sample';
 import { SIDEBAR_CLASS } from '@/src/ui/layout';
+import { mountNavSearch } from '@/src/ui/navsearch';
 import { buildSidebar, fillSidebarCourses } from '@/src/ui/sidebar';
 
 const paths: Record<string, string> = {
@@ -26,3 +27,4 @@ if (!document.body.classList.contains('pagelayout-login')) {
   fillSidebarCourses(aside, toSidebarCourses(sampleDashboard(Date.now()).courses), url);
 }
 if (document.body.id.startsWith('page-course-view')) mountCourseStats(document);
+mountNavSearch(document);

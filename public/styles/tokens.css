@@ -8,19 +8,23 @@ html.vle-on {
   --vle-text-sm: 13px;
   --vle-leading: 1.55;
 
-  --vle-bg: #f4f6fa;
+  --vle-bg: #eef1f8;
   --vle-surface: #ffffff;
-  --vle-surface-2: #f8fafc;
+  --vle-surface-2: #f5f7fc;
   --vle-fg: #15181e;
-  --vle-muted: #5a6271;
-  --vle-line: #e1e5ea;
-  --vle-line-strong: #cbd2da;
+  --vle-muted: #6b7286;
+  --vle-line: #e7eaf3;
+  --vle-line-strong: #d3d8e6;
 
-  --vle-accent: #0b6f8f;
+  --vle-accent: #2f5bea;
   --vle-brand: #065b7a;
   --vle-accent-fg: #ffffff;
   --vle-accent-text: var(--vle-accent);
-  --vle-accent-soft: color-mix(in srgb, var(--vle-accent) 11%, transparent);
+  --vle-accent-soft: color-mix(in srgb, var(--vle-accent) 10%, white);
+  --vle-tint-lavender: #e9ecfb;
+  --vle-tint-peach: #fdf0e3;
+  --vle-tint-mint: #e5f6ee;
+  --vle-tint-rose: #fde8ec;
 
   --vle-danger: #c4271f;
   --vle-danger-soft: #fdecea;
@@ -29,13 +33,13 @@ html.vle-on {
   --vle-ok: #23703a;
   --vle-ok-soft: #e7f5ec;
 
-  --vle-radius: 16px;
-  --vle-radius-sm: 10px;
+  --vle-radius: 18px;
+  --vle-radius-sm: 12px;
   --vle-radius-pill: 999px;
   --vle-space: 20px;
   --vle-gap: 12px;
-  --vle-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.07);
-  --vle-shadow-lg: 0 8px 24px rgb(16 24 40 / 0.12);
+  --vle-shadow: 0 1px 2px rgb(30 40 90 / 0.04), 0 8px 24px rgb(30 40 90 / 0.06);
+  --vle-shadow-lg: 0 18px 40px rgb(30 40 90 / 0.12);
 
   color-scheme: light;
 }
