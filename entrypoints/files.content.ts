@@ -1,5 +1,5 @@
 import { browser, defineContentScript } from '#imports';
-import { EXAM_EXCLUDES, MATCHES } from '@/src/adapter/ugvle';
+import { EXAM_EXCLUDES, MATCHES, isExamPage } from '@/src/adapter/ugvle';
 import { loadFile } from '@/src/features/preview/load';
 import { markPreviewable, previewTarget } from '@/src/features/preview/targets';
 import { openViewer } from '@/src/features/preview/viewer';
@@ -16,6 +16,7 @@ export default defineContentScript({
   runAt: 'document_idle',
   registration: 'runtime',
   async main() {
+    if (isExamPage(new URL(location.href), navigator.userAgent)) return;
     if (!(await getSettings()).previewFiles) return;
     const slidesUrl = browser.runtime.getURL('/slides.html');
 
