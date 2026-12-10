@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fetchDashboard } from '@/src/moodle/api';
 import { createMoodleClient } from '@/src/moodle/client';
-import { course, event } from './moodle-types.test';
+import { course, event } from './data';
 
 describe('fetchDashboard', () => {
   it('gets deadlines and courses in one round trip', async () => {
