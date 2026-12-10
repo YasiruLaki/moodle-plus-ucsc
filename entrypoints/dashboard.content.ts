@@ -10,6 +10,7 @@ import {
 import { swr } from '@/src/cache/swr';
 import type { LoadState } from '@/src/features/dashboard/Dashboard';
 import { mountDashboard } from '@/src/features/dashboard/mount';
+import { saveDeadlines } from '@/src/features/deadlines/store';
 import { fetchDashboard, type DashboardData } from '@/src/moodle/api';
 import { requestBridgeInfo } from '@/src/moodle/bridge';
 import { MoodleError, createMoodleClient } from '@/src/moodle/client';
@@ -43,7 +44,8 @@ export default defineContentScript({
     };
     draw();
 
-    const cacheKey = `dashboard:${currentUserId(document) ?? 'me'}`;
+    const userId = currentUserId(document) ?? 'me';
+    const cacheKey = `dashboard:${userId}`;
 
     const load = async (freshForMs?: number) => {
       if (state.status === 'ready') set({ ...state, refreshing: true, error: undefined });
@@ -58,6 +60,8 @@ export default defineContentScript({
           freshForMs,
           onData: (data, meta) => {
             mark(meta.fresh ? 'dashboard-fresh' : 'dashboard-cache');
+            // Share fresh deadlines with the page chips and the toolbar badge.
+            if (meta.fresh) void saveDeadlines(data.deadlines, userId);
             set({ status: 'ready', data, savedAt: meta.savedAt, refreshing: !meta.fresh });
           },
           onError: (error) => {
