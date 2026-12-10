@@ -225,3 +225,118 @@ html.vle-on a.sr-only-focusable:active {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Top bar, revamped around UGVLE's logo image: raised, with an accent line underneath */
+html.vle-on nav.navbar {
+  min-height: 64px;
+  box-shadow: 0 6px 20px rgb(6 40 60 / 0.25);
+}
+
+html.vle-on nav.navbar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f5a524, #e5484d 30%, var(--vle-accent) 70%, var(--vle-brand));
+  pointer-events: none;
+}
+
+html.vle-on #vle-nav-search {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(520px, 38vw);
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--vle-radius-pill);
+  background: rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.85);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+html.vle-on #vle-nav-search:focus-within {
+  background: #fff;
+  color: var(--vle-muted);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.25);
+}
+
+html.vle-on #vle-nav-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: 500 15px var(--vle-font);
+}
+
+html.vle-on #vle-nav-search input::placeholder {
+  color: rgb(255 255 255 / 0.75);
+}
+
+html.vle-on #vle-nav-search:focus-within input {
+  color: #15181e;
+}
+
+html.vle-on #vle-nav-search:focus-within input::placeholder {
+  color: #6b7280;
+}
+
+html.vle-on #vle-nav-search kbd {
+  padding: 0 7px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 12px var(--vle-font);
+}
+
+html.vle-on .vle-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 900px) {
+  html.vle-on #vle-nav-search {
+    display: none;
+  }
+}
+
+/* Round, glassy icon buttons and a user chip on the bar */
+html.vle-on #usernavigation .popover-region-toggle,
+html.vle-on #usernavigation .nav-link.popover-region-toggle {
+  background: rgb(255 255 255 / 0.12);
+}
+
+html.vle-on #usernavigation .usermenu .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: var(--vle-radius-pill);
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+html.vle-on #usernavigation .usermenu .dropdown-toggle:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+html.vle-on #usernavigation .editmode-switch-form {
+  padding: 4px 12px;
+  border-radius: var(--vle-radius-pill);
+  background: rgb(255 255 255 / 0.1);
+}

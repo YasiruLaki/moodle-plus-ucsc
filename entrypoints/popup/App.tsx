@@ -8,8 +8,8 @@ import { getSettings, updateSettings, type Settings } from '@/src/settings';
 import { ACCENTS, type Density, type ThemeMode } from '@/src/theme';
 
 const ACCENT_SWATCH: Record<(typeof ACCENTS)[number], string> = {
+  blue: '#2f5bea',
   ugvle: '#0b6f8f',
-  blue: '#2459e0',
   teal: '#0b7a6f',
   purple: '#6a3fc1',
   orange: '#c25400',

@@ -49,3 +49,8 @@ html.vle-on.vle-dash-mounted body.pagelayout-mydashboard section[data-block='tim
     visibility: visible;
   }
 }
+
+/* The dashboard's greeting replaces the page title */
+html.vle-on body.pagelayout-mydashboard #page-header {
+  display: none;
+}

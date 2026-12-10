@@ -222,48 +222,6 @@ html.vle-on .activity-item .activityname a {
   font-weight: 600;
 }
 
-/* Site home: the welcome text becomes a hero card, resources a grid of tiles */
-html.vle-on body#page-site-index .sitetopic,
-html.vle-on body#page-site-index #frontpage-site-summary,
-html.vle-on body#page-site-index [role='main'] > .course-content {
-  padding: calc(var(--vle-space) * 1.4);
-  border: 1px solid var(--vle-line);
-  border-radius: calc(var(--vle-radius) + 4px);
-  background: var(--vle-surface);
-  box-shadow: var(--vle-shadow);
-}
-
-html.vle-on body#page-site-index .sitetopic ul.section,
-html.vle-on body#page-site-index [role='main'] > .course-content ul.section {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--vle-gap);
-  margin: var(--vle-space) 0 0;
-  padding: 0;
-}
-
-html.vle-on body#page-site-index li.activity {
-  margin: 0;
-  list-style: none;
-}
-
-html.vle-on body#page-site-index li.activity .activity-item {
-  height: 100%;
-  padding: 14px;
-  border: 1px solid var(--vle-line);
-  border-radius: var(--vle-radius);
-  background: var(--vle-surface);
-  transition:
-    box-shadow 150ms ease,
-    transform 150ms ease;
-}
-
-html.vle-on body#page-site-index li.activity .activity-item:hover {
-  border-color: color-mix(in srgb, var(--vle-accent) 40%, var(--vle-line));
-  box-shadow: var(--vle-shadow-lg);
-  transform: translateY(-1px);
-}
-
 /* Right-hand block drawer: blocks as tidy cards */
 html.vle-on #theme_boost-drawers-blocks .block {
   border-radius: var(--vle-radius);
@@ -271,4 +229,57 @@ html.vle-on #theme_boost-drawers-blocks .block {
 
 html.vle-on #theme_boost-drawers-blocks .block .card-title {
   font-size: 1rem;
+}
+
+/* UGVLE's theme paints the content column white; the soft canvas shows through instead */
+html.vle-on #topofscroll,
+html.vle-on #region-main,
+html.vle-on #page-content {
+  background: transparent !important;
+}
+
+/* A soft tint behind the page, as in the references */
+html.vle-on body {
+  background:
+    radial-gradient(
+      1200px 500px at 20% -10%,
+      color-mix(in srgb, var(--vle-accent) 10%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      color-mix(in srgb, var(--vle-brand) 8%, transparent),
+      transparent 70%
+    ),
+    var(--vle-bg) !important;
+  background-attachment: fixed !important;
+}
+
+/* Coloured icon tiles for activities, by Moodle's purpose classes */
+html.vle-on .activityiconcontainer {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--vle-accent-soft);
+}
+
+html.vle-on .activityiconcontainer.content,
+html.vle-on .activityiconcontainer.modicon_resource {
+  background: color-mix(in srgb, #e5484d 14%, transparent);
+}
+
+html.vle-on .activityiconcontainer.assessment {
+  background: var(--vle-warn-soft);
+}
+
+html.vle-on .activityiconcontainer.collaboration,
+html.vle-on .activityiconcontainer.communication {
+  background: var(--vle-ok-soft);
+}
+
+html.vle-on .activityiconcontainer .activityicon {
+  width: 24px;
+  height: 24px;
 }
