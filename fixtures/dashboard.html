@@ -1,0 +1,59 @@
+<!doctype html>
+<html dir="ltr" lang="en" class="yui3-js-enabled">
+<head><meta charset="utf-8"><title>Dashboard | UGVLE</title></head>
+<body id="page-my-index" class="limitedwidth format-site path-my chrome dir-ltr lang-en pagelayout-mydashboard course-1 context-1 uses-drawers jsenabled">
+<div id="page-wrapper" class="d-print-block">
+  <nav class="navbar fixed-top navbar-dark bg-white navbar-expand">
+    <a class="navbar-brand" href="https://ugvle.ucsc.cmb.ac.lk/my/">UGVLE</a>
+    <div class="primary-navigation">
+      <nav class="moremenu navigation">
+        <ul class="nav more-nav navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="https://ugvle.ucsc.cmb.ac.lk/">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="https://ugvle.ucsc.cmb.ac.lk/my/">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://ugvle.ucsc.cmb.ac.lk/my/courses.php">My courses</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div id="usernavigation" class="navbar-nav"><div class="usermenu" data-region="usermenu"></div></div>
+  </nav>
+  <div id="page" class="container-fluid drawers">
+    <div id="topofscroll" class="main-inner">
+      <header id="page-header" class="header-maxwidth d-print-none">
+        <div class="page-header-headings"><h1 class="h2">Dashboard</h1></div>
+      </header>
+      <div id="page-content" class="pb-3 d-print-block">
+        <div id="region-main-box">
+          <section id="region-main" aria-label="Content">
+            <div role="main"><span id="maincontent"></span></div>
+          </section>
+        </div>
+        <section id="block-region-content" class="block-region" data-blockregion="content">
+          <section class="block_timeline block card mb-3" data-block="timeline" role="region">
+            <div class="card-body">
+              <h5 class="card-title">Timeline</h5>
+              <div data-region="timeline">
+                <div data-region="event-list-container">
+                  <div data-region="event-list-loading-placeholder"></div>
+                  <div data-region="event-list-content"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="block_calendar_month block card mb-3" data-block="calendar_month" role="region">
+            <div class="card-body"><h5 class="card-title">Calendar</h5></div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="drawer drawer-right" id="theme_boost-drawers-blocks">
+    <section id="block-region-side-pre" class="block-region" data-blockregion="side-pre">
+      <section class="block_recentlyaccesseditems block card mb-3" data-block="recentlyaccesseditems">
+        <div data-region="recentlyaccesseditems"></div>
+      </section>
+    </section>
+  </div>
+  <footer id="page-footer" class="footer-popover bg-white"></footer>
+</div>
+</body>
+</html>

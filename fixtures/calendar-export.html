@@ -1,0 +1,23 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+<head><meta charset="utf-8"><title>Export calendar | UGVLE</title></head>
+<body id="page-calendar-export" class="format-site path-calendar chrome dir-ltr lang-en pagelayout-standard course-1 jsenabled">
+<div id="page-wrapper"><div id="page"><section id="region-main"><div role="main">
+  <form autocomplete="off" action="https://ugvle.ucsc.cmb.ac.lk/calendar/export.php" method="post" class="mform" id="mform1">
+    <input name="sesskey" type="hidden" value="SESSKEY">
+    <input name="_qf__core_calendar_export_form" type="hidden" value="1">
+    <input type="radio" name="events[exportevents]" value="all">
+    <input type="radio" name="events[exportevents]" value="categories">
+    <input type="radio" name="events[exportevents]" value="courses">
+    <input type="radio" name="events[exportevents]" value="groups">
+    <input type="radio" name="events[exportevents]" value="user">
+    <input type="radio" name="period[timeperiod]" value="weeknow">
+    <input type="radio" name="period[timeperiod]" value="monthnow">
+    <input type="radio" name="period[timeperiod]" value="recentupcoming">
+    <input type="radio" name="period[timeperiod]" value="custom">
+    <input type="submit" name="generateurl" value="Get calendar URL">
+    <input type="submit" name="export" value="Export">
+  </form>
+</div></section></div></div>
+</body>
+</html>
