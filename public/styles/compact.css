@@ -1,0 +1,9 @@
+/* Compact density. Registered only when the density setting is "compact". */
+html.vle-on {
+  --vle-text: 14px;
+  --vle-text-sm: 12px;
+  --vle-leading: 1.45;
+  --vle-radius: 12px;
+  --vle-space: 12px;
+  --vle-gap: 8px;
+}

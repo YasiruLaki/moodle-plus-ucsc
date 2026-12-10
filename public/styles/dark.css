@@ -1,0 +1,23 @@
+/* Dark tokens. Registered only when the theme setting is "dark". */
+html.vle-on {
+  --vle-bg: #0f1115;
+  --vle-surface: #171a20;
+  --vle-surface-2: #1e2229;
+  --vle-fg: #e6e9ee;
+  --vle-muted: #9aa2b0;
+  --vle-line: #2a2f38;
+  --vle-line-strong: #3a414d;
+  --vle-accent-fg: #0b1220;
+  --vle-accent-text: color-mix(in srgb, var(--vle-accent) 62%, white);
+  --vle-accent-soft: color-mix(in srgb, var(--vle-accent) 22%, transparent);
+  --vle-danger: #ff8a80;
+  --vle-danger-soft: #3a1714;
+  --vle-warn: #ffc066;
+  --vle-warn-soft: #3a2a10;
+  --vle-ok: #7ed79a;
+  --vle-ok-soft: #13301d;
+  --vle-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --vle-shadow-lg: 0 8px 24px rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+}

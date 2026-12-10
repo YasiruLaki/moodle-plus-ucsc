@@ -13,5 +13,11 @@
     "path": ".output/chrome-mv3/content-scripts/early.js",
     "limit": "3 KB",
     "gzip": true
+  },
+  {
+    "name": "Theme CSS (all stylesheets, uncompressed)",
+    "path": ".output/chrome-mv3/styles/**/*.css",
+    "limit": "40 KB",
+    "brotli": false
   }
 ]

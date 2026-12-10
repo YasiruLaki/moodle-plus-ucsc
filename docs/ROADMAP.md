@@ -22,7 +22,7 @@ Branches: `docs/recon`, `chore/scaffold`
 - Global kill switch and per-page "View original" toggle, before any feature
 - ESLint, Prettier, Vitest, size-limit, GitHub Actions CI
 
-## M2 · Theme layer (week 2) ⏳
+## M2 · Theme layer (week 2) ✅
 
 Branch: `feat/theme`
 

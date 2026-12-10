@@ -1,0 +1,4 @@
+/* Accent colour preset. */
+html.vle-on {
+  --vle-accent: #c25400;
+}

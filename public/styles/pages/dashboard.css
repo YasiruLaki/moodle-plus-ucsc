@@ -1,0 +1,31 @@
+/* Dashboard and My courses: roomy block cards on the soft canvas. */
+html.vle-on body#page-my-index #block-region-content > .block {
+  margin-bottom: var(--vle-space);
+}
+
+html.vle-on body#page-my-index .block_myoverview .card.dashboard-card {
+  overflow: hidden;
+  border-radius: var(--vle-radius);
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+html.vle-on body#page-my-index .block_myoverview .card.dashboard-card:hover {
+  box-shadow: var(--vle-shadow-lg);
+  transform: translateY(-1px);
+}
+
+html.vle-on body#page-my-index .progress {
+  height: 6px;
+  border-radius: var(--vle-radius-pill);
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body#page-my-index .progress-bar {
+  background: var(--vle-accent);
+}
+
+html.vle-on body#page-my-index [data-region='event-list-content'] .list-group-item {
+  border-color: var(--vle-line);
+}

@@ -1,0 +1,78 @@
+/*
+ * Course page: sections become numbered cards and activities become easy-to-scan rows.
+ * Scoped to the course view so it never fights Moodle on other pages.
+ */
+html.vle-on body.path-course-view .course-content > ul {
+  counter-reset: vle-section;
+}
+
+html.vle-on body.path-course-view li.course-section {
+  margin: 0 0 var(--vle-gap);
+  padding: var(--vle-space);
+  border: 1px solid var(--vle-line);
+  border-radius: var(--vle-radius);
+  background: var(--vle-surface);
+  box-shadow: var(--vle-shadow);
+}
+
+html.vle-on body.path-course-view li.course-section:not([data-number='0']) {
+  counter-increment: vle-section;
+}
+
+html.vle-on body.path-course-view li.course-section .sectionname {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+html.vle-on body.path-course-view li.course-section:not([data-number='0']) .sectionname::before {
+  content: counter(vle-section, decimal-leading-zero);
+  color: var(--vle-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+html.vle-on body.path-course-view li.course-section .course-section-header {
+  padding-bottom: var(--vle-gap);
+  border-bottom: 1px solid var(--vle-line);
+}
+
+html.vle-on body.path-course-view li.course-section.current {
+  border-color: color-mix(in srgb, var(--vle-accent) 45%, var(--vle-line));
+  box-shadow: 0 0 0 3px var(--vle-accent-soft);
+}
+
+html.vle-on body.path-course-view li.activity {
+  margin: 2px 0;
+}
+
+html.vle-on body.path-course-view li.activity .activity-item {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--vle-radius-sm);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+html.vle-on body.path-course-view li.activity .activity-item:hover {
+  border-color: var(--vle-line);
+  background: var(--vle-surface-2);
+}
+
+html.vle-on body.path-course-view li.activity .instancename {
+  color: var(--vle-fg);
+  font-weight: 550;
+}
+
+html.vle-on body.path-course-view .activityiconcontainer {
+  border-radius: 10px;
+}
+
+html.vle-on body.path-course-view .section-summary,
+html.vle-on body.path-course-view .summarytext {
+  color: var(--vle-muted);
+}

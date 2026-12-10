@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VLE preview</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <strong>VLE preview</strong>
+      <label>
+        Page
+        <select id="page"></select>
+      </label>
+      <label>
+        Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </label>
+      <label>
+        Density
+        <select id="density">
+          <option value="comfortable">Comfortable</option>
+          <option value="compact">Compact</option>
+        </select>
+      </label>
+      <label>
+        Accent
+        <select id="accent"></select>
+      </label>
+      <label>
+        Width
+        <select id="width">
+          <option value="100%">Full</option>
+          <option value="1280px">Laptop 1280</option>
+          <option value="768px">Tablet 768</option>
+          <option value="390px">Phone 390</option>
+        </select>
+      </label>
+      <label class="check"><input id="original" type="checkbox" /> View original</label>
+    </header>
+    <main class="stage"><iframe id="frame" title="Page preview"></iframe></main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

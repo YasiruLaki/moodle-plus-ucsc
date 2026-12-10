@@ -1,0 +1,40 @@
+/*
+ * Design tokens. Every rule in the theme is scoped under html.vle-on, which the early
+ * script adds at document_start, so removing that one class restores stock UGVLE.
+ */
+html.vle-on {
+  --vle-font: system-ui, 'Segoe UI', Roboto, 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+  --vle-text: 15px;
+  --vle-text-sm: 13px;
+  --vle-leading: 1.55;
+
+  --vle-bg: #f4f6fa;
+  --vle-surface: #ffffff;
+  --vle-surface-2: #f8fafc;
+  --vle-fg: #15181e;
+  --vle-muted: #5a6271;
+  --vle-line: #e1e5ea;
+  --vle-line-strong: #cbd2da;
+
+  --vle-accent: #2459e0;
+  --vle-accent-fg: #ffffff;
+  --vle-accent-text: var(--vle-accent);
+  --vle-accent-soft: color-mix(in srgb, var(--vle-accent) 11%, transparent);
+
+  --vle-danger: #c4271f;
+  --vle-danger-soft: #fdecea;
+  --vle-warn: #a35a00;
+  --vle-warn-soft: #fff4e0;
+  --vle-ok: #23703a;
+  --vle-ok-soft: #e7f5ec;
+
+  --vle-radius: 16px;
+  --vle-radius-sm: 10px;
+  --vle-radius-pill: 999px;
+  --vle-space: 20px;
+  --vle-gap: 12px;
+  --vle-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.07);
+  --vle-shadow-lg: 0 8px 24px rgb(16 24 40 / 0.12);
+
+  color-scheme: light;
+}
