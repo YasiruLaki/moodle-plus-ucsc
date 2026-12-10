@@ -1,6 +1,7 @@
 import { defineContentScript } from '#imports';
 import { CHIP_MATCHES, EXAM_EXCLUDES, currentUserId, detectPage } from '@/src/adapter/ugvle';
 import { FRESH_FOR_MS } from '@/src/cache/swr';
+import { mountCourseStats } from '@/src/features/course/stats';
 import { annotateActivity, annotateCourse } from '@/src/features/deadlines/chips';
 import { deadlinesItem, saveDeadlines } from '@/src/features/deadlines/store';
 import { fetchDeadlines } from '@/src/moodle/api';
@@ -9,7 +10,7 @@ import { createMoodleClient } from '@/src/moodle/client';
 import type { Deadline } from '@/src/moodle/types';
 import { ACTIVE_CLASS } from '@/src/original-mode';
 
-/** Countdown chips on course pages and on assignment and quiz pages. */
+/** Course header stats, and countdown chips on course, assignment and quiz pages. */
 export default defineContentScript({
   matches: CHIP_MATCHES,
   excludeMatches: EXAM_EXCLUDES,
@@ -18,6 +19,7 @@ export default defineContentScript({
   async main() {
     if (!document.documentElement.classList.contains(ACTIVE_CLASS)) return;
     const page = detectPage(document.body);
+    if (page === 'course') mountCourseStats(document);
     const annotate = (items: Deadline[]) =>
       page === 'course'
         ? annotateCourse(document, items, Date.now())
