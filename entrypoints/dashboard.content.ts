@@ -8,10 +8,12 @@ import {
   missingSelectors,
 } from '@/src/adapter/ugvle';
 import { swr } from '@/src/cache/swr';
-import type { LoadState } from '@/src/features/dashboard/Dashboard';
+import type { DashboardUser, LoadState } from '@/src/features/dashboard/Dashboard';
 import { mountDashboard } from '@/src/features/dashboard/mount';
 import { saveCourses } from '@/src/features/courses/store';
 import { saveDeadlines } from '@/src/features/deadlines/store';
+import { initialsOf } from '@/src/features/profile/name';
+import { loadDisplayName } from '@/src/features/profile/store';
 import { fetchDashboard, type DashboardData } from '@/src/moodle/api';
 import { requestBridgeInfo } from '@/src/moodle/bridge';
 import { MoodleError, createMoodleClient } from '@/src/moodle/client';
@@ -38,7 +40,8 @@ export default defineContentScript({
     mark('dashboard-mounted');
 
     let state: LoadState = { status: 'loading' };
-    const draw = () => update({ state, now: Date.now(), onRefresh: () => void load(0) });
+    let user: DashboardUser | null = null;
+    const draw = () => update({ state, user, now: Date.now(), onRefresh: () => void load(0) });
     const set = (next: LoadState) => {
       state = next;
       draw();
@@ -47,6 +50,10 @@ export default defineContentScript({
 
     const userId = currentUserId(document) ?? 'me';
     const cacheKey = `dashboard:${userId}`;
+    void loadDisplayName(userId, (name) => {
+      user = { name, initials: initialsOf(name) };
+      draw();
+    });
 
     const load = async (freshForMs?: number) => {
       if (state.status === 'ready') set({ ...state, refreshing: true, error: undefined });

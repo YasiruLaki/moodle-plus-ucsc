@@ -35,6 +35,7 @@ export const ICONS = {
   ),
   layers: path('<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>'),
   collapse: path('<path d="M15 6l-6 6 6 6"/>'),
+  search: path('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
 } as const;
 
 export type IconName = keyof typeof ICONS;
