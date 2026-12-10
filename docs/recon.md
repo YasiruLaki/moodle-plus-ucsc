@@ -14,17 +14,17 @@ fixtures in `fixtures/` are hand-written from the observed structure.
 
 ## Page types
 
-| Page | `<body id>` | Layout class |
-| --- | --- | --- |
-| Dashboard | `page-my-index` | `pagelayout-mydashboard` |
-| My courses | `page-my-index` | `pagelayout-mycourses` |
-| Course (topics format) | `page-course-view-topics` | `pagelayout-course` |
-| Assignment | `page-mod-assign-view` | `pagelayout-incourse` |
-| Quiz | `page-mod-quiz-view`, attempt: `page-mod-quiz-attempt` | `pagelayout-incourse`, attempt: `pagelayout-secure`* |
-| Calendar | `page-calendar-view` | `pagelayout-standard` |
-| Calendar export | `page-calendar-export` | `pagelayout-standard` |
-| Grades overview | `page-grade-report-overview-index` | `pagelayout-standard` |
-| Preferences | `page-user-preferences` | `pagelayout-admin` |
+| Page                   | `<body id>`                                            | Layout class                                         |
+| ---------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| Dashboard              | `page-my-index`                                        | `pagelayout-mydashboard`                             |
+| My courses             | `page-my-index`                                        | `pagelayout-mycourses`                               |
+| Course (topics format) | `page-course-view-topics`                              | `pagelayout-course`                                  |
+| Assignment             | `page-mod-assign-view`                                 | `pagelayout-incourse`                                |
+| Quiz                   | `page-mod-quiz-view`, attempt: `page-mod-quiz-attempt` | `pagelayout-incourse`, attempt: `pagelayout-secure`* |
+| Calendar               | `page-calendar-view`                                   | `pagelayout-standard`                                |
+| Calendar export        | `page-calendar-export`                                 | `pagelayout-standard`                                |
+| Grades overview        | `page-grade-report-overview-index`                     | `pagelayout-standard`                                |
+| Preferences            | `page-user-preferences`                                | `pagelayout-admin`                                   |
 
 \* Quiz ids follow Moodle's standard naming; not opened during recon to stay out of
 assessments. Dashboard and My courses share a body id, so page detection also checks
@@ -55,22 +55,22 @@ assessments. Dashboard and My courses share a body id, so page detection also ch
 
 Moodle stops a batch at the first failing call, so every function was probed on its own.
 
-| Function | Available | Used for |
-| --- | --- | --- |
-| `core_calendar_get_action_events_by_timesort` | ✅ | Due-soon timeline, badges |
-| `core_course_get_enrolled_courses_by_timeline_classification` | ✅ | Course grid |
-| `core_course_get_recent_courses` | ✅ | Recent courses |
-| `core_courseformat_get_state` | ✅ | Course structure (palette, new since last visit) |
-| `core_calendar_get_calendar_upcoming_view` | ✅ | Fallback event source |
-| `core_course_set_favourite_courses` | ✅ | Sync pins with Moodle starred courses |
-| `core_session_time_remaining`, `core_session_touch` | ✅ | Session-expiry guard |
-| `core_message_get_unread_conversations_count` | ✅ | Unread badge |
-| `mod_assign_get_submission_status` | ❌ `servicenotavailable` | → parse assignment page |
-| `mod_assign_get_assignments` | ❌ | → action events + page |
-| `core_course_get_contents` | ❌ | → `core_courseformat_get_state` |
-| `mod_forum_get_forum_discussions` | ❌ | → parse forum pages |
-| `gradereport_user_get_grade_items` | ❌ | → parse gradebook pages |
-| `core_course_get_courses_by_field` | ❌ | → enrolled courses |
+| Function                                                      | Available                | Used for                                         |
+| ------------------------------------------------------------- | ------------------------ | ------------------------------------------------ |
+| `core_calendar_get_action_events_by_timesort`                 | ✅                       | Due-soon timeline, badges                        |
+| `core_course_get_enrolled_courses_by_timeline_classification` | ✅                       | Course grid                                      |
+| `core_course_get_recent_courses`                              | ✅                       | Recent courses                                   |
+| `core_courseformat_get_state`                                 | ✅                       | Course structure (palette, new since last visit) |
+| `core_calendar_get_calendar_upcoming_view`                    | ✅                       | Fallback event source                            |
+| `core_course_set_favourite_courses`                           | ✅                       | Sync pins with Moodle starred courses            |
+| `core_session_time_remaining`, `core_session_touch`           | ✅                       | Session-expiry guard                             |
+| `core_message_get_unread_conversations_count`                 | ✅                       | Unread badge                                     |
+| `mod_assign_get_submission_status`                            | ❌ `servicenotavailable` | → parse assignment page                          |
+| `mod_assign_get_assignments`                                  | ❌                       | → action events + page                           |
+| `core_course_get_contents`                                    | ❌                       | → `core_courseformat_get_state`                  |
+| `mod_forum_get_forum_discussions`                             | ❌                       | → parse forum pages                              |
+| `gradereport_user_get_grade_items`                            | ❌                       | → parse gradebook pages                          |
+| `core_course_get_courses_by_field`                            | ❌                       | → enrolled courses                               |
 
 Observed action events in the next 60 days were all `assign/due`, with
 `action.name` such as "Add submission" and `overdue` set by Moodle.

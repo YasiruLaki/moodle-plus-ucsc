@@ -1,0 +1,7 @@
+.output/
+.wxt/
+node_modules/
+coverage/
+fixtures/
+docs/reference/
+package-lock.json

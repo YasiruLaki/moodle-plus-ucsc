@@ -1,0 +1,17 @@
+[
+  {
+    "name": "JS on every page (early + main content scripts)",
+    "path": [
+      ".output/chrome-mv3/content-scripts/early.js",
+      ".output/chrome-mv3/content-scripts/main.js"
+    ],
+    "limit": "30 KB",
+    "gzip": true
+  },
+  {
+    "name": "Early script (document_start)",
+    "path": ".output/chrome-mv3/content-scripts/early.js",
+    "limit": "3 KB",
+    "gzip": true
+  }
+]

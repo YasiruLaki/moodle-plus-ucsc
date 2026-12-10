@@ -1,4 +1,4 @@
-# UGVLE+ roadmap
+# VLE roadmap
 
 Milestones follow the build order in the [extension plan](reference/ugvle-plus-extension-plan.pdf).
 Each milestone ends with something that works on real UGVLE. A gate is a checkpoint, not a
@@ -11,7 +11,7 @@ Status key: ✅ done · 🚧 in progress · ⏳ planned
 - Plan saved under `docs/reference/`
 - README, roadmap, changelog, contribution rules (branch per feature, PR, conventional commits)
 
-## M1 · Recon + scaffold (week 1) ⏳
+## M1 · Recon + scaffold (week 1) ✅
 
 Branches: `docs/recon`, `chore/scaffold`
 
@@ -81,13 +81,13 @@ Sinhala and Tamil UI, settings sync and backup.
 
 ## Performance budget
 
-| Metric | Budget |
-| --- | --- |
-| Frames showing the old UI | 0 |
-| Theme CSS size | ≤ 40 KB |
-| JS on every page (gzipped) | ≤ 30 KB |
-| Script time before first paint | ≤ 5 ms |
-| New long tasks (> 50 ms) | 0 |
-| Layout shift added (CLS) | < 0.02 |
+| Metric                            | Budget                          |
+| --------------------------------- | ------------------------------- |
+| Frames showing the old UI         | 0                               |
+| Theme CSS size                    | ≤ 40 KB                         |
+| JS on every page (gzipped)        | ≤ 30 KB                         |
+| Script time before first paint    | ≤ 5 ms                          |
+| New long tasks (> 50 ms)          | 0                               |
+| Layout shift added (CLS)          | < 0.02                          |
 | Dashboard visible from warm cache | ≤ 100 ms after DOMContentLoaded |
-| Extra memory per tab | ≤ 15 MB |
+| Extra memory per tab              | ≤ 15 MB                         |
