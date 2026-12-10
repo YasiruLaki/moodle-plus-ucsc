@@ -152,3 +152,8 @@ body.pagelayout-login {
 .activity-item .media-body {
   display: inline-block;
 }
+
+.accesshide {
+  position: absolute;
+  left: -10000px;
+}

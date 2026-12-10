@@ -12,5 +12,6 @@ update?.({
     refreshing: false,
   },
   now,
+  user: { name: 'I.K.Y.L. Samarasekara', initials: 'IS' },
   onRefresh: () => {},
 });
