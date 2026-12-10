@@ -93,3 +93,11 @@ export function findSesskeyInDom(doc: Document): string | null {
   const href = doc.querySelector<HTMLAnchorElement>(SELECTORS.logoutLink)?.href;
   return href ? new URL(href).searchParams.get('sesskey') : null;
 }
+
+/** Dashboard URLs; the dashboard module is registered only for these. */
+export const DASHBOARD_MATCHES = [`${ORIGIN}/my/`, `${ORIGIN}/my/?*`, `${ORIGIN}/my/index.php*`];
+
+/** Moodle's notification popover carries the logged-in user's id. */
+export function currentUserId(doc: Document): string | null {
+  return doc.querySelector<HTMLElement>('.popover-region[data-userid]')?.dataset.userid ?? null;
+}
