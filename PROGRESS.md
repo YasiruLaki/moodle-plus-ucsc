@@ -13,7 +13,7 @@ M2 Theme layer      ██████████ 100%
 M3 Data layer       ██████████ 100%
 M4 Dashboard        ████████░░  80%   ← in progress, then MVP gate
 M5 Google sync      ░░░░░░░░░░   0%
-M6 Time-savers      ░░░░░░░░░░   0%
+M6 Time-savers      █░░░░░░░░░  15%
 M7 Hardening        ░░░░░░░░░░   0%
 M8 v2 study tools   ░░░░░░░░░░   0%
 ```
@@ -67,7 +67,9 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [ ] Desktop notifications and 7:00 AM summary
 - [ ] Submission status from the assignment page
 
-### ⏳ M6 · Time-savers (file preview pulled forward)
+### 🚧 M6 · Time-savers (file preview pulled forward)
+
+- [x] PDF and PowerPoint preview without downloading (in-page viewer; slides render in a sandbox)
 
 - [ ] Command palette (Ctrl+K), new since last visit, announcements inbox
 - [ ] Bulk download, side-panel preview, session guard, draft autosave
@@ -86,7 +88,7 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 | Check                   | Limit | Now     |
 | ----------------------- | ----- | ------- |
 | Theme CSS (minified)    | 40 KB | 31.1 KB |
-| JS on every page (gzip) | 30 KB | 11.4 KB |
+| JS on every page (gzip) | 30 KB | 19.5 KB |
 | Dashboard module (gzip) | 25 KB | 16.9 KB |
 | Early script (gzip)     | 6 KB  | 3.0 KB  |
 
