@@ -4,14 +4,14 @@ UCSC Virtual Learning Environment For Students (VLE). Updated with every pull re
 Milestone details are in the [roadmap](docs/ROADMAP.md); the design is in the
 [extension plan](docs/reference/ugvle-plus-extension-plan.pdf).
 
-**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 90%**
+**Overall: 4 of 9 milestones · MVP (`v0.1.0`) 95%**
 
 ```
 M0 Bootstrap        ██████████ 100%
 M1 Recon + scaffold ██████████ 100%
 M2 Theme layer      ██████████ 100%
 M3 Data layer       ██████████ 100%
-M4 Dashboard        ████████░░  80%   ← in progress, then MVP gate
+M4 Dashboard        █████████░  95%   ← features done; MVP gate next
 M5 Google sync      ░░░░░░░░░░   0%
 M6 Time-savers      █░░░░░░░░░  15%
 M7 Hardening        ░░░░░░░░░░   0%
@@ -53,11 +53,12 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 - [x] Deadline-first dashboard (due-soon timeline, course grid, search and filters)
 - [x] Countdown chips on assignments and quizzes
 - [x] Toolbar badge (items due in 48 h)
-- [ ] Course organiser (pin, hide, colour)
-- [ ] Exam-safe mode inside Safe Exam Browser (quiz attempts already excluded)
+- [x] Course organiser (star synced with Moodle, hide, colour)
+- [x] Exam-safe mode: off on quiz attempts and inside Safe Exam Browser, in every script
 - [x] Full-page revamp: login, navbar, home, My courses, course, activities, calendar,
       messages, forums, grades, profile; UGVLE teal kept as the default accent
 - [x] App layout: sidebar navigation with courses, course hero with stat tiles, home tiles
+- [x] Reference look: greeting, due-soon card rail, course rows; navbar search pill; Home fixes
 - [ ] **MVP gate:** budget met + one week of daily use → tag `v0.1.0`
 
 ### ⏳ M5 · Google sync and reminders
@@ -87,9 +88,9 @@ M8 v2 study tools   ░░░░░░░░░░   0%
 
 | Check                   | Limit | Now     |
 | ----------------------- | ----- | ------- |
-| Theme CSS (minified)    | 40 KB | 31.1 KB |
-| JS on every page (gzip) | 30 KB | 19.5 KB |
-| Dashboard module (gzip) | 25 KB | 16.9 KB |
+| Theme CSS (minified)    | 40 KB | 37.4 KB |
+| JS on every page (gzip) | 30 KB | 19.9 KB |
+| Dashboard module (gzip) | 25 KB | 19.0 KB |
 | Early script (gzip)     | 6 KB  | 3.0 KB  |
 
 ## Known findings
