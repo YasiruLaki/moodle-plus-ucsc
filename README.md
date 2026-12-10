@@ -29,6 +29,18 @@ npm run build        # production build in .output/chrome-mv3
 npm run zip          # store-ready zip
 ```
 
+### Preview without logging in
+
+```sh
+npm run preview        # gallery at http://localhost:5180/preview/
+npm run preview:shots  # PNGs of every page in light and dark, in .output/preview/
+```
+
+The gallery renders the saved pages in `fixtures/` with the real theme stylesheets. Switch
+page, theme, density, accent, width and "View original" from the toolbar; the URL keeps the
+state so a view can be bookmarked. CI attaches the same screenshots to every pull request
+(Actions run → Artifacts → `preview-screenshots`).
+
 To try a build by hand, open `chrome://extensions`, turn on Developer mode, choose
 **Load unpacked** and pick `.output/chrome-mv3`.
 
