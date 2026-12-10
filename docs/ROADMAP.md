@@ -32,7 +32,7 @@ Branch: `feat/theme`
 - `document_start` script adds one class to `<html>` and nothing else
 - Budget: theme CSS ≤ 40 KB
 
-## M3 · Data layer (week 2) ⏳
+## M3 · Data layer (week 2) ✅
 
 Branch: `feat/data-layer`
 
